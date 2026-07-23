@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { getImagePath } from "../../utils/imagePath";
 
 const SERVICES_QUICK = [
   "Air Conditioning Solutions",
@@ -45,13 +47,16 @@ export default function Footer() {
       <div className="footer-top">
         <div className="container footer-grid">
           <div className="footer-brand">
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "1.8rem", fontWeight: 900, letterSpacing: "0.08em", background: "linear-gradient(135deg, var(--teal) 0%, #3B82F6 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-                SHILAX
-              </span>
-              <span style={{ fontSize: "0.7rem", letterSpacing: "0.15em", color: "var(--muted)", textTransform: "uppercase", fontWeight: 600, marginTop: "-4px" }}>
-                Powered by Precision
-              </span>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.875rem" }}>
+              <Image src={getImagePath("/images/logo.png")} alt="SHILAX Logo" width={48} height={70} style={{ objectFit: "contain", height: "48px", width: "auto" }} />
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <span style={{ fontSize: "1.8rem", fontWeight: 900, letterSpacing: "0.08em", background: "linear-gradient(135deg, var(--teal) 0%, #3B82F6 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                  SHILAX
+                </span>
+                <span style={{ fontSize: "0.7rem", letterSpacing: "0.15em", color: "var(--muted)", textTransform: "uppercase", fontWeight: 600, marginTop: "-4px" }}>
+                  Powered by Precision
+                </span>
+              </div>
             </div>
             <p className="footer-tagline">Trusted provider of Air Conditioning, Electrical & Energy Management Services. Powering spaces with high-standard installations and long-lasting service.</p>
             <div className="footer-socials">

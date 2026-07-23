@@ -3,8 +3,8 @@ import Link from "next/link";
 import { SERVICES } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "HVAC Services | Rock Temp",
-  description: "Complete HVAC services — chiller supply, VRF/VRV systems, AHU installation, retrofit & energy conservation, cooling towers, PLC automation and more.",
+  title: "Air Conditioning & Electrical Services | SHILAX",
+  description: "Complete AC sales, turnkey installation, 24/7 breakdown maintenance, AMC contracts, and electrical panel wiring across Bangalore.",
 };
 
 export default function ServicesPage() {
@@ -12,10 +12,10 @@ export default function ServicesPage() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="section-badge">🔧 Our Services</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>Comprehensive HVAC Solutions</h1>
+          <span className="section-badge">🔧 Our Capabilities</span>
+          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>Air Conditioning &amp; Electrical Services</h1>
           <p className="body-lg muted" style={{ maxWidth: 600 }}>
-            From system design and consultation to turnkey project delivery — Rock Temp covers every phase of your HVAC lifecycle with precision and care.
+            From equipment sales and precision engineering to 24/7 emergency breakdown support and structured AMC contracts — SHILAX delivers end-to-end reliability.
           </p>
         </div>
         <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
@@ -41,7 +41,7 @@ export default function ServicesPage() {
                   </div>
                 </div>
                 <div className="svc-cta">
-                  <Link href="/contact" className="btn btn-outline btn-sm">Get Quote →</Link>
+                  <Link href="/contact" className="btn btn-outline btn-sm">Get Proposal →</Link>
                 </div>
               </div>
             ))}
@@ -49,19 +49,19 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Energy Conservation Highlight */}
+      {/* AMC & 24/7 Support Highlight */}
       <section className="section bg-section-alt">
         <div className="container">
           <div className="energy-highlight-card">
-            <div className="eh-icon">⚡</div>
+            <div className="eh-icon">🛠️</div>
             <div>
               <h2 className="heading-xl" style={{ marginBottom: "0.75rem" }}>
-                Energy Conservation — <span className="gradient-text-amber">Save Up to 40%</span>
+                Annual Maintenance Contracts (AMC) — <span className="gradient-text-amber">24/7 Support</span>
               </h2>
               <p className="body-lg muted" style={{ marginBottom: "1.5rem" }}>
-                Our retrofit and energy conservation projects come with detailed R&D assessments and ROI reports — showing exactly how much you save with minimal investment.
+                Keep your critical HVAC and electrical infrastructure operating without interruption. SHILAX provides both Preventive and Comprehensive AMC plans with guaranteed response times.
               </p>
-              <Link href="/contact" className="btn btn-primary">Request an Energy Audit →</Link>
+              <Link href="/contact" className="btn btn-primary">Request an AMC Plan Quote →</Link>
             </div>
           </div>
         </div>

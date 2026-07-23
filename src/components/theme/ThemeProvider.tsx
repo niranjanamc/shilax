@@ -19,7 +19,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
-    const saved = localStorage.getItem("rocktemp_theme") as Theme;
+    const saved = localStorage.getItem("shilax_theme") as Theme;
     if (saved) {
       setTheme(saved);
       document.documentElement.setAttribute("data-theme", saved);
@@ -31,7 +31,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
-    localStorage.setItem("rocktemp_theme", next);
+    localStorage.setItem("shilax_theme", next);
     document.documentElement.setAttribute("data-theme", next);
   };
 

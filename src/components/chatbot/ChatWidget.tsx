@@ -33,7 +33,7 @@ export default function ChatWidget() {
             </div>
             <div className="chat-header-info">
               <div className="chat-name">Aria</div>
-              <div className="chat-status">Rock Temp HVAC Advisor · Online</div>
+              <div className="chat-status">SHILAX AI Advisor · Online</div>
             </div>
             <button className="chat-close" onClick={toggle} aria-label="Close">✕</button>
           </div>

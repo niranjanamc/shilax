@@ -5,8 +5,8 @@ import { getImagePath } from "@/utils/imagePath";
 import { INDUSTRIES } from "@/data/industries";
 
 export const metadata: Metadata = {
-  title: "Industries We Serve | Rock Temp",
-  description: "Rock Temp delivers HVAC solutions for manufacturing, hotels & hospitality, and commercial buildings across Bengaluru and Hyderabad.",
+  title: "Sectors We Serve | SHILAX",
+  description: "SHILAX delivers Air Conditioning, Electrical & Energy Management solutions for Malls, Theatres, Hospitals, Commercial Offices, Industries, Schools, and Residential Complexes.",
 };
 
 export default function IndustriesPage() {
@@ -14,10 +14,10 @@ export default function IndustriesPage() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="section-badge">🏭 Industries</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>Tailored HVAC for Every Sector</h1>
+          <span className="section-badge">🏭 Sectors We Serve</span>
+          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>Tailored AC &amp; Electrical Engineering</h1>
           <p className="body-lg muted" style={{ maxWidth: 600 }}>
-            We understand that each industry has unique climate control requirements. Our solutions are engineered to match your specific operational needs.
+            From high-traffic retail malls and multiplex theatres to critical hospital infrastructure and industrial plants — SHILAX delivers precision solutions.
           </p>
         </div>
         <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
@@ -38,7 +38,7 @@ export default function IndustriesPage() {
                   <div className="divider-teal divider-left" />
                   <p className="body-lg muted" style={{ margin: "1.25rem 0" }}>{ind.description}</p>
                   <div className="ind-highlight">{ind.highlight}</div>
-                  <h4 className="heading-md" style={{ margin: "1.5rem 0 1rem" }}>Our Solutions</h4>
+                  <h4 className="heading-md" style={{ margin: "1.5rem 0 1rem" }}>Our Specialized Services</h4>
                   <ul className="ind-solutions">
                     {ind.solutions.map((sol) => (
                       <li key={sol}>
@@ -48,7 +48,7 @@ export default function IndustriesPage() {
                     ))}
                   </ul>
                   <Link href="/contact" className="btn btn-primary" style={{ marginTop: "2rem" }}>
-                    Get a Custom Solution →
+                    Get a Custom Proposal →
                   </Link>
                 </div>
               </div>

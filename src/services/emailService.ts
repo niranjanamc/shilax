@@ -25,7 +25,7 @@ export async function sendLeadEmail(lead: LeadData): Promise<boolean> {
         phone: lead.phone,
         industry: lead.industry,
         requirement: lead.requirement,
-        to_email: "rocktemp.services@gmail.com",
+        to_email: "shilaxbangalore@yahoo.com",
       },
       publicKey
     );
@@ -37,9 +37,9 @@ export async function sendLeadEmail(lead: LeadData): Promise<boolean> {
 }
 
 export function getWhatsAppUrl(lead: Partial<LeadData>): string {
-  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919148325253";
+  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919986582123";
   const message = encodeURIComponent(
-    `Hi Rock Temp! I'm ${lead.name || "interested"} from ${lead.company || "a company"} and I'd like to enquire about: ${lead.requirement || "your HVAC services"}.`
+    `Hi SHILAX! I'm ${lead.name || "interested"} from ${lead.company || "a company"} and I'd like to enquire about: ${lead.requirement || "your AC & Electrical services"}.`
   );
   return `https://wa.me/${number}?text=${message}`;
 }

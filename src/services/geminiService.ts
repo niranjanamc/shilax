@@ -7,18 +7,17 @@ export interface ChatMessage {
 }
 
 const FALLBACK_MSG =
-  "Hi! I'm Aria. Our AI chat is warming up — please reach us directly at 📧 rocktemp.services@gmail.com or 📞 +91 9148325253 and we'll respond within 24 hours!";
+  "Hi! I'm Aria, Shilax's AI advisor. Our chat system is warming up — please reach us directly at 📧 shilaxbangalore@yahoo.com or 📞 +91 99865 82123 and we'll respond promptly!";
 
 let genAI: GoogleGenerativeAI | null = null;
 
 function getGenAI(): GoogleGenerativeAI | null {
   if (!genAI) {
-    // Decoding the provided base64 API key
     const b64Key = "QUl6YVN5QS1weThfNmxxaldDb21CVlFmR1lBc0pUQkxkd19yWEJz";
     const apiKey = typeof window !== 'undefined' ? atob(b64Key) : Buffer.from(b64Key, 'base64').toString();
     
     if (!apiKey) {
-      return null; // Graceful degradation — no throw, no console error
+      return null;
     }
     genAI = new GoogleGenerativeAI(apiKey);
   }
@@ -42,11 +41,10 @@ export async function sendMessage(
     const result = await chat.sendMessage(userMessage);
     return result.response.text();
   } catch (error) {
-    // Only log unexpected errors, not config errors
     const msg = error instanceof Error ? error.message : String(error);
     if (!msg.includes("API key")) {
       console.error("Gemini error:", error);
     }
-    return "I'm having trouble connecting right now. Please reach us at 📞 +91 9148325253 or ✉️ rocktemp.services@gmail.com — we'll be happy to help!";
+    return "I'm having trouble connecting right now. Please reach us directly at 📞 +91 99865 82123 or ✉️ shilaxbangalore@yahoo.com — we'll be happy to help!";
   }
 }

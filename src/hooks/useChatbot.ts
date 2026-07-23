@@ -17,7 +17,7 @@ interface LeadState {
 export function useChatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<{ role: "user" | "aria"; text: string }[]>([
-    { role: "aria", text: "👋 Hi! I'm Aria, Rock Temp's HVAC advisor. I'm here to help you find the right climate control solution. What can I help you with today?" },
+    { role: "aria", text: "👋 Hi! I'm Aria, SHILAX's AI advisor. I'm here to help you with Air Conditioning, Electrical Services & AMC Maintenance solutions. What can I help you with today?" },
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -40,16 +40,16 @@ export function useChatbot() {
 
     // Client-side rate limiting (30 messages per day per browser)
     const today = new Date().toISOString().split("T")[0];
-    const savedDate = localStorage.getItem("rocktemp_chat_date");
-    let dailyCount = parseInt(localStorage.getItem("rocktemp_chat_count") || "0", 10);
+    const savedDate = localStorage.getItem("shilax_chat_date");
+    let dailyCount = parseInt(localStorage.getItem("shilax_chat_count") || "0", 10);
 
     if (savedDate !== today) {
       dailyCount = 0;
-      localStorage.setItem("rocktemp_chat_date", today);
+      localStorage.setItem("shilax_chat_date", today);
     }
 
     if (dailyCount >= 30) {
-      addMessage("aria", "You've reached the daily chat limit! Please call us at +91 9148325253 or connect on WhatsApp to continue the conversation.");
+      addMessage("aria", "You've reached the daily chat limit! Please call us at +91 99865 82123 or connect on WhatsApp to continue the conversation.");
       return;
     }
 
@@ -66,14 +66,14 @@ export function useChatbot() {
 
       const newCount = exchangeCount + 1;
       setExchangeCount(newCount);
-      localStorage.setItem("rocktemp_chat_count", (dailyCount + 1).toString());
+      localStorage.setItem("shilax_chat_count", (dailyCount + 1).toString());
 
       // After 3 exchanges, transition to lead capture
       if (newCount >= 3 && phase === "chatting") {
         setPhase("collecting_lead");
       }
     } catch {
-      addMessage("aria", "I'm having a technical issue. Please call us at +91 9148325253.");
+      addMessage("aria", "I'm having a technical issue. Please call us at +91 99865 82123.");
     } finally {
       setIsLoading(false);
     }
@@ -86,7 +86,7 @@ export function useChatbot() {
     if (success) {
       addMessage("aria", `✅ Thank you, ${leadData.name}! Our team will reach out within 24 hours at ${leadData.email}. You can also WhatsApp us for faster response!`);
     } else {
-      addMessage("aria", `Thank you ${leadData.name}! Please also WhatsApp us at +91 9148325253 to connect faster.`);
+      addMessage("aria", `Thank you ${leadData.name}! Please also WhatsApp us at +91 99865 82123 to connect faster.`);
     }
     setExchangeCount(0);
   }, []);

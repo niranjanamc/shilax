@@ -89,16 +89,12 @@ export default function HomePage() {
             {MAJOR_CLIENTS.map((group, idx) => (
               <div key={idx} className="client-group-card card">
                 <div className="client-group-header">
-                  <span className="client-group-icon">
-                    {group.category === "Theatres" ? "🎬" : group.category === "Hospitals" ? "🏥" : group.category.includes("Malls") ? "🛍️" : "🏬"}
-                  </span>
+                  <span className="client-group-icon">{group.icon}</span>
                   <h3 className="heading-md">{group.category}</h3>
                 </div>
-                <div className="client-tags-wrap">
-                  {group.names.map((name, nIdx) => (
-                    <span key={nIdx} className="client-chip">{name}</span>
-                  ))}
-                </div>
+                <p className="body-sm muted" style={{ lineHeight: 1.6 }}>
+                  {group.caption}
+                </p>
               </div>
             ))}
           </div>

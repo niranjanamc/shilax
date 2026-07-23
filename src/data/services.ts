@@ -57,10 +57,26 @@ export const CORE_VALUES = [
 ];
 
 export const MAJOR_CLIENTS = [
-  { category: "Theatres", names: ["Cinepolis (Bangalore)"] },
-  { category: "Hospitals", names: ["Fortis Hospital", "Sagar Hospital"] },
-  { category: "Malls & Retail Brands", names: ["Metro Brands", "Columbia", "Centro", "Jockey", "The Body Shop", "Rosso Brunello", "Da-Milano", "Pure Homes", "Sancha Tea"] },
-  { category: "Commercial & Industrial", names: ["Commercial Offices", "Manufacturing Plants", "Schools & Institutions", "Residential Apartments"] },
+  {
+    category: "Theatres",
+    icon: "🎬",
+    caption: "Delivering quiet, high-capacity climate control & precise airflow systems for immersive cinematic experiences.",
+  },
+  {
+    category: "Hospitals",
+    icon: "🏥",
+    caption: "Ensuring uninterrupted 24/7 cleanroom climate, critical airflow standards & reliable power backup for patient care.",
+  },
+  {
+    category: "Malls & Retail Brands",
+    icon: "🛍️",
+    caption: "Powering high-traffic shopping centers & flagship retail stores with energy-efficient cooling & aesthetic electrical setups.",
+  },
+  {
+    category: "Commercial & Industrial",
+    icon: "🏬",
+    caption: "Executing turnkey electrical wiring, LT/HT panel installations & precision AC systems for corporate offices & manufacturing plants.",
+  },
 ];
 
 export const STATS = [

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { sendContactForm, getWhatsAppUrl } from "@/services/emailService";
+import { SHILAX_INFO } from "@/data/services";
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", industry: "", message: "" });
@@ -16,16 +17,16 @@ export default function ContactPage() {
     setStatus(ok ? "sent" : "error");
   };
 
-  const whatsappUrl = getWhatsAppUrl({ name: form.name, requirement: form.message });
+  const whatsappUrl = "https://wa.me/919986582123";
 
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="section-badge">📞 Contact Us</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>Let&apos;s Talk HVAC</h1>
+          <span className="section-badge">📞 Contact SHILAX</span>
+          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>Let&apos;s Discuss Your AC &amp; Electrical Project</h1>
           <p className="body-lg muted" style={{ maxWidth: 550 }}>
-            Tell us about your project and we&apos;ll get back within 24 hours with a custom solution and quote.
+            Tell us about your facility requirements — AC installation, electrical panels, power backup, or AMC breakdown service.
           </p>
         </div>
         <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
@@ -37,15 +38,15 @@ export default function ContactPage() {
             {/* Form */}
             <div className="contact-form-wrap">
               <h2 className="heading-lg" style={{ marginBottom: "0.5rem" }}>Send Us a Message</h2>
-              <p className="muted body-sm" style={{ marginBottom: "2rem" }}>We respond within 24 business hours.</p>
+              <p className="muted body-sm" style={{ marginBottom: "2rem" }}>We respond promptly with transparent proposal details.</p>
 
               {status === "sent" ? (
                 <div className="success-msg">
                   <div style={{ fontSize: "3rem" }}>✅</div>
-                  <h3 className="heading-md">Message Sent!</h3>
-                  <p className="muted">Our team will reach out at {form.email} within 24 hours.</p>
+                  <h3 className="heading-md">Message Received!</h3>
+                  <p className="muted">Our technical team will reach out at {form.email} or {form.phone} shortly.</p>
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" style={{ marginTop: "1.5rem" }}>
-                    💬 Also connect on WhatsApp
+                    💬 Also connect on WhatsApp (+91 99865 82123)
                   </a>
                 </div>
               ) : (
@@ -56,8 +57,8 @@ export default function ContactPage() {
                       <input id="contact-name" className="form-input" required placeholder="Rajesh Kumar" value={form.name} onChange={update("name")} />
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Company</label>
-                      <input id="contact-company" className="form-input" placeholder="Your Company Pvt Ltd" value={form.company} onChange={update("company")} />
+                      <label className="form-label">Company / Property Name</label>
+                      <input id="contact-company" className="form-input" placeholder="Your Facility / Company" value={form.company} onChange={update("company")} />
                     </div>
                   </div>
                   <div className="form-row">
@@ -67,31 +68,33 @@ export default function ContactPage() {
                     </div>
                     <div className="form-group">
                       <label className="form-label">Phone Number *</label>
-                      <input id="contact-phone" className="form-input" type="tel" required placeholder="+91 9XXXXXXXXX" value={form.phone} onChange={update("phone")} />
+                      <input id="contact-phone" className="form-input" type="tel" required placeholder="+91 99865 82123" value={form.phone} onChange={update("phone")} />
                     </div>
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Industry</label>
+                    <label className="form-label">Sector / Property Type</label>
                     <select id="contact-industry" className="form-input" value={form.industry} onChange={update("industry")}>
-                      <option value="">Select your industry</option>
-                      <option>Manufacturing</option>
-                      <option>Hotels & Hospitality</option>
-                      <option>Commercial Buildings</option>
-                      <option>IT / Data Centers</option>
-                      <option>Healthcare</option>
+                      <option value="">Select Sector</option>
+                      <option>Mall / Retail Outlet</option>
+                      <option>Theatre / Cinema</option>
+                      <option>Hospital / Healthcare</option>
+                      <option>Commercial Office</option>
+                      <option>Industrial / Manufacturing</option>
+                      <option>School &amp; Institution</option>
+                      <option>Residential Apartment</option>
                       <option>Other</option>
                     </select>
                   </div>
                   <div className="form-group">
                     <label className="form-label">Your Requirement *</label>
-                    <textarea id="contact-message" className="form-input" required placeholder="Describe your HVAC requirement — system type, capacity, location, timeline..." value={form.message} onChange={update("message")} />
+                    <textarea id="contact-message" className="form-input" required placeholder="Describe your AC, Electrical, AMC or Breakdown repair requirements..." value={form.message} onChange={update("message")} />
                   </div>
                   {status === "error" && (
-                    <p style={{ color: "#f87171", fontSize: "0.875rem" }}>⚠️ Something went wrong. Please call us directly at +91 9148325253.</p>
+                    <p style={{ color: "#f87171", fontSize: "0.875rem" }}>⚠️ Something went wrong. Please call us directly at +91 99865 82123.</p>
                   )}
                   <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", marginTop: "0.5rem" }}>
                     <button id="contact-submit" type="submit" className="btn btn-primary btn-lg" disabled={status === "sending"} style={{ flex: 1 }}>
-                      {status === "sending" ? "Sending..." : "Send Message →"}
+                      {status === "sending" ? "Sending..." : "Submit Inquiry →"}
                     </button>
                     <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp btn-lg">
                       💬 WhatsApp
@@ -104,48 +107,47 @@ export default function ContactPage() {
             {/* Info */}
             <div className="contact-info-col">
               <div className="card" style={{ marginBottom: "1.5rem" }}>
-                <h3 className="heading-md" style={{ marginBottom: "1.25rem" }}>Get in Touch</h3>
+                <h3 className="heading-md" style={{ marginBottom: "1.25rem" }}>Company Contact</h3>
                 <div className="contact-info-list">
                   <div className="ci-item">
                     <span className="ci-icon">📍</span>
                     <div>
-                      <div className="ci-label">Office</div>
-                      <div className="ci-value">#45 3rd Cross 5th Main S G Palya, C V Raman Nagara, Bengaluru – 560093</div>
+                      <div className="ci-label">Registered Office</div>
+                      <div className="ci-value">{SHILAX_INFO.address}</div>
                     </div>
                   </div>
                   <div className="ci-item">
                     <span className="ci-icon">📞</span>
                     <div>
                       <div className="ci-label">Phone</div>
-                      <a href="tel:+919148325253" className="ci-value">+91 9148325253</a><br />
-                      <a href="tel:+919731205057" className="ci-value">+91 9731205057</a>
+                      <a href="tel:+919986582123" className="ci-value">{SHILAX_INFO.phone}</a>
                     </div>
                   </div>
                   <div className="ci-item">
                     <span className="ci-icon">✉️</span>
                     <div>
                       <div className="ci-label">Email</div>
-                      <a href="mailto:rocktemp.services@gmail.com" className="ci-value">rocktemp.services@gmail.com</a>
+                      <a href={`mailto:${SHILAX_INFO.email}`} className="ci-value">{SHILAX_INFO.email}</a>
                     </div>
                   </div>
                   <div className="ci-item">
-                    <span className="ci-icon">🏙️</span>
+                    <span className="ci-icon">📋</span>
                     <div>
-                      <div className="ci-label">Cities</div>
-                      <div className="ci-value">Bengaluru & Hyderabad</div>
+                      <div className="ci-label">GSTIN</div>
+                      <div className="ci-value">{SHILAX_INFO.gst}</div>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div className="card">
-                <h3 className="heading-md" style={{ marginBottom: "1rem" }}>Quick Connect</h3>
+                <h3 className="heading-md" style={{ marginBottom: "1rem" }}>Direct Connection</h3>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                  <a href="tel:+919148325253" className="btn btn-outline" style={{ textAlign: "center", justifyContent: "center" }}>📞 Call +91 9148325253</a>
+                  <a href={`tel:${SHILAX_INFO.phone}`} className="btn btn-outline" style={{ textAlign: "center", justifyContent: "center" }}>📞 Call {SHILAX_INFO.phone}</a>
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" style={{ justifyContent: "center" }}>
                     💬 WhatsApp Us Now
                   </a>
-                  <a href="mailto:rocktemp.services@gmail.com" className="btn btn-outline" style={{ textAlign: "center", justifyContent: "center" }}>✉️ Email Us</a>
+                  <a href={`mailto:${SHILAX_INFO.email}`} className="btn btn-outline" style={{ textAlign: "center", justifyContent: "center" }}>✉️ Email Us</a>
                 </div>
               </div>
             </div>

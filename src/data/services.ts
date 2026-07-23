@@ -1,81 +1,90 @@
 export const SERVICES = [
   {
-    id: "hvac-design",
-    title: "HVAC System Design & Consultation",
-    description: "Expert system design, load calculations, engineering drawings, and full project planning tailored to your facility's requirements.",
-    icon: "📐",
-    details: ["Load calculations & heat analysis", "Engineering drawings & BOQ", "Equipment selection & sizing", "Project planning & costing"],
-  },
-  {
-    id: "chiller-supply",
-    title: "Chiller Supply & Installation",
-    description: "Supply and installation of Water Cooled Chillers, Air Cooled Chillers, and CHW units from leading manufacturers.",
+    id: "ac-solutions",
+    title: "Air Conditioning Solutions",
+    description: "Complete sales, turnkey installation, breakdown maintenance, and Annual Maintenance Contracts (AMC) for all types of commercial and industrial AC systems.",
     icon: "❄️",
-    details: ["Water Cooled Chillers", "Air Cooled Chillers", "CHW Units", "Buffer Tanks (MS/SS)"],
+    details: [
+      "All Types of AC Sales & Sizing",
+      "Professional Turnkey Installation",
+      "Breakdown Maintenance Support",
+      "AMC Contracts (Preventive & Comprehensive)"
+    ],
   },
   {
-    id: "vrf-vrv",
-    title: "VRF/VRV Systems",
-    description: "Variable Refrigerant Flow systems for flexible, energy-efficient climate control across large and multi-zone spaces.",
-    icon: "🌡️",
-    details: ["Multi-zone climate control", "Energy-efficient inverter tech", "Indoor/Outdoor unit supply", "Commissioning & testing"],
-  },
-  {
-    id: "ahu-ventilation",
-    title: "AHU & Ventilation Solutions",
-    description: "Supply and installation of Air Handling Units, Ducted ACs, ventilation fans, and complete duct fabrication works.",
-    icon: "💨",
-    details: ["Air Handling Units (AHUs)", "Ducted AC systems", "Ventilation fans & ductwork", "Air filtration systems"],
-  },
-  {
-    id: "retrofit-energy",
-    title: "Retrofit & Energy Conservation",
-    description: "Convert old, inefficient HVAC systems to energy-saving solutions with detailed ROI and R&D reports.",
+    id: "electrical-services",
+    title: "Electrical Services & Power Backup",
+    description: "High-standard electrical wiring, LT/HT panel installations, and robust power backup systems engineered for safety and reliability.",
     icon: "⚡",
-    details: ["Energy audit & assessment", "Equipment upgrades", "ROI & R&D reports", "Minimal investment, maximum savings"],
+    details: [
+      "Electrical Wiring & Cable Trays",
+      "Panel Installations & Distribution",
+      "Power Backup & Generator Systems",
+      "Electrical Audits & Safety Checks"
+    ],
   },
   {
-    id: "cooling-towers",
-    title: "Cooling Tower Works",
-    description: "Supply, installation, and maintenance of industrial cooling towers with chemical dosing systems.",
-    icon: "🏭",
-    details: ["Cooling tower supply", "Chemical dosing systems", "Circulation pumps", "Maintenance & retrofit"],
+    id: "repairs-maintenance",
+    title: "Repairs & Maintenance (24/7 Support)",
+    description: "Round-the-clock emergency breakdown assistance and customized preventive maintenance contracts to maximize uptime.",
+    icon: "🛠️",
+    details: [
+      "24/7 Emergency Breakdown Support",
+      "Preventive Maintenance Contracts",
+      "System Overhauls & Component Repairs",
+      "Retrofit & Efficiency Upgrades"
+    ],
   },
   {
-    id: "piping-insulation",
-    title: "Piping & Insulation Works",
-    description: "Complete CHW & condenser piping works with proper thermal insulation selection as per application.",
-    icon: "🔧",
-    details: ["CHW piping works", "Condenser piping", "Thermal insulation", "Pressure testing & commissioning"],
-  },
-  {
-    id: "plc-automation",
-    title: "PLC & Automation Panels",
-    description: "Electrical panel design, cable works, and PLC-based automation systems for complete HVAC control.",
-    icon: "🖥️",
-    details: ["PLC control panels", "Electrical cable works", "Automation systems", "Air curtains & PVC strips"],
+    id: "commercial-hvac",
+    title: "Commercial & Industrial Climate Control",
+    description: "Specialized HVAC engineering tailored for Malls, Theatres, Hospitals, Commercial Offices, and Industrial Plants.",
+    icon: "🏢",
+    details: [
+      "Chiller Systems & AHU Installation",
+      "VRF / VRV Multi-Zone Systems",
+      "Ventilation & Duct Fabrication",
+      "Healthcare & Hospital Cleanroom HVAC"
+    ],
   },
 ];
 
 export const CORE_VALUES = [
-  { icon: "🎯", title: "Customer Focus", description: "Delivering what matters most to our clients — every decision starts with your needs." },
-  { icon: "🤝", title: "Integrity", description: "Doing the right thing, always. Transparent pricing, honest timelines, no compromises." },
-  { icon: "✅", title: "Reliability", description: "Consistent performance and dependable service you can count on, project after project." },
-  { icon: "💡", title: "Innovation", description: "Continuously improving with smart HVAC technologies and energy-saving solutions." },
+  { icon: "🎯", title: "Quality & Precision", description: "Executing every installation and service contract with uncompromised technical standards." },
+  { icon: "🤝", title: "Transparency", description: "Affordable pricing with transparent billing and straightforward timelines." },
+  { icon: "✅", title: "Customer Satisfaction", description: "24/7 customer support and prompt response to keep your operations running seamlessly." },
+  { icon: "🌱", title: "Safety & Sustainability", description: "Lowering environmental impact with energy-smart solutions and stringent safety compliance." },
+];
+
+export const MAJOR_CLIENTS = [
+  { category: "Theatres", names: ["Cinepolis (Bangalore)"] },
+  { category: "Hospitals", names: ["Fortis Hospital", "Sagar Hospital"] },
+  { category: "Malls & Retail Brands", names: ["Metro Brands", "Columbia", "Centro", "Jockey", "The Body Shop", "Rosso Brunello", "Da-Milano", "Pure Homes", "Sancha Tea"] },
+  { category: "Commercial & Industrial", names: ["Commercial Offices", "Manufacturing Plants", "Schools & Institutions", "Residential Apartments"] },
 ];
 
 export const STATS = [
-  { value: "2025", label: "Established" },
-  { value: "2", label: "Cities Served" },
-  { value: "8+", label: "Service Domains" },
-  { value: "100%", label: "Turnkey Delivery" },
+  { value: "Precision", label: "Powered Engineering" },
+  { value: "24/7", label: "Breakdown Support" },
+  { value: "100%", label: "Quality Compliant" },
+  { value: "AMC", label: "Maintenance Coverage" },
 ];
 
 export const PROCESS_STEPS = [
-  { step: "01", title: "Consultation", description: "Site visit, load analysis, and requirement assessment." },
-  { step: "02", title: "Design", description: "Engineering design, equipment selection, and detailed BOQ." },
-  { step: "03", title: "Supply", description: "Procurement of equipment from certified manufacturers." },
-  { step: "04", title: "Installation", description: "Professional on-site installation by trained engineers." },
-  { step: "05", title: "Commission", description: "Testing, balancing, and handover with full documentation." },
-  { step: "06", title: "Support", description: "After-sales service and ongoing maintenance support." },
+  { step: "01", title: "Consultation", description: "Site inspection, load calculation, and requirements assessment." },
+  { step: "02", title: "Engineering", description: "System selection, electrical panel design, and transparent proposal." },
+  { step: "03", title: "Supply & Procurement", description: "Sourcing certified equipment and high-grade materials." },
+  { step: "04", title: "Execution", description: "Precision installation by certified engineers adhering to strict safety codes." },
+  { step: "05", title: "Testing & Handover", description: "Rigorous testing, commissioning, and full operational handover." },
+  { step: "06", title: "24/7 AMC Support", description: "Ongoing preventive maintenance and prompt 24/7 breakdown response." },
 ];
+
+export const SHILAX_INFO = {
+  name: "SHILAX",
+  tagline: "Powered by Precision",
+  gst: "29BWAPS8842R2ZD",
+  phone: "+91 99865 82123",
+  email: "shilaxbangalore@yahoo.com",
+  address: "No. 7, 2nd Floor, LN House, Sai Brindhavan Elite, Bidrahalli Cheemasandra Main Road, Bidrahalli, Virgonagar Post, Bangalore 560049",
+  website: "shilax.in"
+};

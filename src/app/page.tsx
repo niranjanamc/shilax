@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { getImagePath } from "../utils/imagePath";
 import Image from "next/image";
-import { STATS, PROCESS_STEPS } from "@/data/services";
+import { STATS, PROCESS_STEPS, MAJOR_CLIENTS, SHILAX_INFO } from "@/data/services";
 import { INDUSTRIES } from "@/data/industries";
 
 export default function HomePage() {
@@ -14,7 +14,6 @@ export default function HomePage() {
       (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); }),
       { threshold: 0, rootMargin: "0px 0px -50px 0px" }
     );
-    // Small delay to let DOM settle
     const timer = setTimeout(() => {
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
     }, 100);
@@ -26,7 +25,7 @@ export default function HomePage() {
       {/* HERO */}
       <section className="hero" id="hero">
         <div className="hero-bg">
-          <Image src={getImagePath("/images/hero/hero-bg.png")} alt="HVAC Chiller Plant" fill style={{ objectFit: "cover" }} priority />
+          <Image src={getImagePath("/images/hero/hero-bg.png")} alt="Shilax Precision Engineering" fill style={{ objectFit: "cover" }} priority />
           <div className="hero-overlay" />
         </div>
         <div className="hero-particles">
@@ -36,25 +35,25 @@ export default function HomePage() {
         </div>
         <div className="container hero-content">
           <div className="hero-badge reveal">
-            <span className="section-badge">🌟 Bengaluru &amp; Hyderabad</span>
+            <span className="section-badge">✨ Powered by Precision — Bangalore</span>
           </div>
           <h1 className="display-xl hero-headline reveal reveal-delay-1">
-            Engineering <span className="gradient-text">Perfect Climate</span><br />
-            for Every Space
+            Air Conditioning &amp; <span className="gradient-text">Electrical Solutions</span><br />
+            Built for Reliability
           </h1>
           <p className="body-lg hero-sub reveal reveal-delay-2">
-            End-to-end HVAC solutions — from system design and engineering to supply, installation, and commissioning. Rock Temp delivers reliable, energy-efficient climate control for manufacturing, hotels, and commercial buildings.
+            Trusted provider of AC Sales, Turnkey Installations, Electrical Wiring, LT/HT Panel Setup, Power Backup, and 24/7 Breakdown Repairs &amp; AMC Contracts across Bangalore.
           </p>
           <div className="hero-cta reveal reveal-delay-3">
-            <Link href="/contact" className="btn btn-primary btn-lg">Get a Free Quote ↗</Link>
+            <Link href="/contact" className="btn btn-primary btn-lg">Request a Free Quote ↗</Link>
             <button className="btn btn-outline btn-lg" onClick={() => (window as unknown as { __openChat?: () => void }).__openChat?.()}>
-              💬 Chat with Aria
+              💬 Chat with Shilax AI
             </button>
           </div>
           <div className="hero-trust reveal reveal-delay-4">
-            <span className="trust-badge">✅ GST Registered</span>
-            <span className="trust-badge">⚡ Turnkey Projects</span>
-            <span className="trust-badge">🔧 After-Sales Support</span>
+            <span className="trust-badge">✅ GST: {SHILAX_INFO.gst}</span>
+            <span className="trust-badge">⚡ 24/7 Emergency AMC Support</span>
+            <span className="trust-badge">🔧 Certified Professionals</span>
           </div>
         </div>
         <div className="hero-scroll-hint">
@@ -75,20 +74,51 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* MAJOR CLIENTS HIGHLIGHT */}
+      <section className="section bg-dark" id="clients">
+        <div className="container">
+          <div className="section-header reveal">
+            <span className="section-badge">🏆 Trusted Credentials</span>
+            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>Proud to Serve Industry Leaders</h2>
+            <div className="divider-teal" />
+            <p className="body-lg muted" style={{ maxWidth: 640, margin: "0 auto" }}>
+              Shilax is the preferred partner for premier Malls, Hospitals, Theatres, and Commercial Facilities across Bangalore.
+            </p>
+          </div>
+          <div className="clients-showcase-grid reveal reveal-delay-2">
+            {MAJOR_CLIENTS.map((group, idx) => (
+              <div key={idx} className="client-group-card card">
+                <div className="client-group-header">
+                  <span className="client-group-icon">
+                    {group.category === "Theatres" ? "🎬" : group.category === "Hospitals" ? "🏥" : group.category.includes("Malls") ? "🛍️" : "🏬"}
+                  </span>
+                  <h3 className="heading-md">{group.category}</h3>
+                </div>
+                <div className="client-tags-wrap">
+                  {group.names.map((name, nIdx) => (
+                    <span key={nIdx} className="client-chip">{name}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* SERVICES OVERVIEW */}
       <section className="section bg-section-alt" id="services">
         <div className="container">
           <div className="section-header reveal">
             <span className="section-badge">🔧 What We Do</span>
-            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>Comprehensive HVAC Services</h2>
+            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>Core Solutions &amp; AMC Services</h2>
             <div className="divider-teal" />
             <p className="body-lg muted" style={{ maxWidth: 560, margin: "0 auto" }}>
-              From system design to after-sales support — we cover every aspect of your HVAC lifecycle.
+              From initial load calculation and installation to 24/7 breakdown maintenance and AMC contracts.
             </p>
           </div>
           <ServicesGrid />
           <div className="text-center" style={{ marginTop: "2.5rem" }}>
-            <Link href="/services" className="btn btn-outline">View All Services →</Link>
+            <Link href="/services" className="btn btn-outline">View All Services &amp; AMC Plans →</Link>
           </div>
         </div>
       </section>
@@ -97,8 +127,8 @@ export default function HomePage() {
       <section className="section" id="industries">
         <div className="container">
           <div className="section-header reveal">
-            <span className="section-badge">🏭 Industries We Serve</span>
-            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>Tailored Solutions by Sector</h2>
+            <span className="section-badge">🏭 Sectors We Serve</span>
+            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>Tailored Engineering by Sector</h2>
             <div className="divider-teal" />
           </div>
           <div className="industries-grid">
@@ -124,12 +154,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* WHY ROCK TEMP */}
+      {/* WHY SHILAX */}
       <section className="section bg-section-alt" id="why">
         <div className="container">
           <div className="section-header reveal">
-            <span className="section-badge">⭐ Why Rock Temp</span>
-            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>Our Core Values</h2>
+            <span className="section-badge">⭐ Why Choose Shilax</span>
+            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>The Shilax Advantage</h2>
             <div className="divider-teal" />
           </div>
           <WhySection />
@@ -140,8 +170,8 @@ export default function HomePage() {
       <section className="section" id="process">
         <div className="container">
           <div className="section-header reveal">
-            <span className="section-badge">📋 Our Process</span>
-            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>How We Deliver</h2>
+            <span className="section-badge">📋 Our Delivery Workflow</span>
+            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>How We Execute Projects</h2>
             <div className="divider-teal" />
           </div>
           <div className="process-steps">
@@ -163,12 +193,12 @@ export default function HomePage() {
       <section className="cta-banner">
         <div className="container cta-inner">
           <div className="cta-text reveal">
-            <h2 className="heading-xl">Ready to Upgrade Your HVAC System?</h2>
-            <p className="body-lg muted">Let our engineers assess your requirements and provide a custom solution with ROI projection.</p>
+            <h2 className="heading-xl">Need Prompt AC or Electrical Assistance?</h2>
+            <p className="body-lg muted">Get in touch with Shilax for transparent billing, 24/7 breakdown response, and expert installation.</p>
           </div>
           <div className="cta-actions reveal reveal-delay-2">
-            <Link href="/contact" className="btn btn-primary btn-lg">Get a Free Consultation</Link>
-            <a href="tel:+919148325253" className="btn btn-outline btn-lg">📞 Call Us Now</a>
+            <Link href="/contact" className="btn btn-primary btn-lg">Request a Quote</Link>
+            <a href={`tel:${SHILAX_INFO.phone}`} className="btn btn-outline btn-lg">📞 Call +91 99865 82123</a>
           </div>
         </div>
       </section>
@@ -195,8 +225,16 @@ export default function HomePage() {
         .stats-strip { background: var(--navy-3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2.5rem 0; }
         .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
         .stat-item { text-align: center; padding: 1rem; }
-        .stat-value { font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; }
+        .stat-value { font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; }
         .stat-label { font-size: 0.875rem; margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+        /* CLIENTS SHOWCASE */
+        .clients-showcase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .client-group-card { padding: 1.75rem; }
+        .client-group-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+        .client-group-icon { font-size: 1.75rem; }
+        .client-tags-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .client-chip { font-size: 0.825rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 100px; background: var(--teal-glow); border: 1px solid rgba(0,194,203,0.25); color: var(--teal); }
 
         /* INDUSTRIES */
         .industries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
@@ -226,6 +264,7 @@ export default function HomePage() {
 
         @media (max-width: 900px) {
           .stats-grid { grid-template-columns: repeat(2, 1fr); }
+          .clients-showcase-grid { grid-template-columns: 1fr; }
           .industries-grid { grid-template-columns: 1fr; }
           .process-steps { grid-template-columns: repeat(2, 1fr); }
           .cta-inner { flex-direction: column; text-align: center; }

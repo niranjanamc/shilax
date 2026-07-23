@@ -6,12 +6,12 @@ import ChatWidget from "@/components/chatbot/ChatWidget";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Rock Temp | HVAC Solutions — Bengaluru & Hyderabad",
-  description: "Rock Temp delivers end-to-end HVAC solutions — design, supply, installation & retrofit for manufacturing, hotels, and commercial buildings across Bengaluru and Hyderabad.",
-  keywords: "HVAC Bengaluru, chiller installation, VRF systems, AHU supply, HVAC contractor India, energy conservation HVAC, cooling tower, Rock Temp",
+  title: "SHILAX | Air Conditioning, Electrical & Energy Management Services — Bangalore",
+  description: "SHILAX — Powered by Precision. Premier provider of Air Conditioning solutions, AMC contracts, LT/HT Electrical Panel Installations, Power Backup, and 24/7 Breakdown Support in Bangalore.",
+  keywords: "Shilax, Shilax Bangalore, shilax.in, Air Conditioning Bangalore, AC AMC Bangalore, Electrical Panel Installation, Electrical Services Bangalore, Cinepolis AC contractor, Fortis Hospital HVAC, 24/7 AC breakdown support",
   openGraph: {
-    title: "Rock Temp | HVAC Solutions",
-    description: "Professional HVAC design, supply & installation across Bengaluru and Hyderabad.",
+    title: "SHILAX | Powered by Precision",
+    description: "Air Conditioning, Electrical Services & 24/7 Repairs — Serving Bangalore's top Malls, Hospitals, Theatres & Industries.",
     type: "website",
   },
   icons: {

@@ -34,7 +34,14 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? "navbar-scrolled" : ""} ${isHome ? "navbar-home" : "navbar-default"}`}>
       <div className="container navbar-inner">
         <Link href="/" className="navbar-logo" onClick={() => setMenuOpen(false)}>
-          <Image src={getImagePath("/images/logo.png")} alt="Rock Temp Logo" width={200} height={63} priority />
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ fontSize: "1.6rem", fontWeight: 900, letterSpacing: "0.08em", background: "linear-gradient(135deg, var(--teal) 0%, #3B82F6 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+              SHILAX
+            </span>
+            <span style={{ fontSize: "0.65rem", letterSpacing: "0.15em", color: "var(--muted)", textTransform: "uppercase", fontWeight: 600, marginTop: "-4px" }}>
+              Powered by Precision
+            </span>
+          </div>
         </Link>
 
         <ul className={`navbar-links ${menuOpen ? "open" : ""}`}>

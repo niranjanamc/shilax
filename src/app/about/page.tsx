@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { CORE_VALUES } from "@/data/services";
+import { CORE_VALUES, SHILAX_INFO } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "About Rock Temp | HVAC Experts Bengaluru",
-  description: "Learn about Rock Temp — founded by Rajesh Rajan in 2025, delivering professional HVAC solutions across Bengaluru and Hyderabad.",
+  title: "About SHILAX | Powered by Precision — Bangalore",
+  description: "Learn about SHILAX — trusted provider of Air Conditioning, Electrical & Energy Management Services across Bangalore.",
 };
 
 const TIMELINE = [
-  { year: "2025", title: "Rock Temp Founded", desc: "Established in Bengaluru by Mr. Rajesh Rajan with a mission to deliver world-class HVAC solutions." },
-  { year: "2025", title: "First Turnkey Projects", desc: "Successfully executed multiple HVAC design and installation projects across commercial and industrial sectors." },
-  { year: "2025", title: "Hyderabad Expansion", desc: "Extended operations to Hyderabad, serving clients across both major tech and industrial hubs." },
-  { year: "2026", title: "Energy Conservation Focus", desc: "Launched specialized retrofit and energy conservation service line with ROI-backed proposals." },
+  { year: "Vision", title: "Founded on Quality", desc: "Established in Bangalore to blend modern engineering technology with reliable execution for commercial & industrial clients." },
+  { year: "Services", title: "AC & Electrical Vertical", desc: "Expanded core offerings to cover turnkey AC installations, LT/HT panel wiring, and 24/7 breakdown maintenance." },
+  { year: "Clients", title: "Serving Industry Leaders", desc: "Proudly partnered with premier clients including Cinepolis, Fortis Hospital, Sagar Hospital, Metro Brands, and Centro." },
+  { year: "Commitment", title: "Powered by Precision", desc: "Continuous commitment to green energy-smart solutions, stringent safety, and 24/7 AMC customer support." },
 ];
 
 export default function AboutPage() {
@@ -20,12 +19,12 @@ export default function AboutPage() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="section-badge">🏢 About Us</span>
+          <span className="section-badge">🏢 About SHILAX</span>
           <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>
-            Built on <span className="gradient-text">Trust & Expertise</span>
+            Powered by <span className="gradient-text">Precision &amp; Trust</span>
           </h1>
           <p className="body-lg muted" style={{ maxWidth: 600 }}>
-            Rock Temp is a Bengaluru-based HVAC company driven by a passion for engineering excellence and a commitment to long-term client partnerships.
+            Shilax is a trusted provider of Air Conditioning, Electrical, and Energy Management Services based in Bangalore, Karnataka.
           </p>
         </div>
         <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
@@ -37,36 +36,36 @@ export default function AboutPage() {
           <div className="about-overview">
             <div className="about-text">
               <span className="section-badge">Our Story</span>
-              <h2 className="heading-xl" style={{ margin: "1rem 0 1rem" }}>A New-Generation HVAC Company</h2>
+              <h2 className="heading-xl" style={{ margin: "1rem 0 1rem" }}>Engineering Reliability &amp; Quality</h2>
               <div className="divider-teal divider-left" />
               <p className="body-lg muted" style={{ marginTop: "1.25rem" }}>
-                Rock Temp was founded in 2025 by <strong style={{ color: "var(--white)" }}>Mr. Rajesh Rajan</strong> in Bengaluru, Karnataka — with a core focus on HVAC sales, energy conservation retrofit works, and end-to-end project execution.
+                Founded with a vision to blend modern technology with reliability, <strong style={{ color: "var(--white)" }}>SHILAX</strong> has become a preferred partner for Malls, Hospitals, Theatres, Commercial Offices, Industrial Plants, Schools, and Residential clients across Bangalore.
               </p>
               <p className="body-lg muted" style={{ marginTop: "1rem" }}>
-                With deep expertise in heating, ventilation, and air conditioning systems, Rock Temp is dedicated to delivering high-performance climate control solutions tailored to diverse commercial and industrial requirements.
+                Our guiding principle is rooted in <strong style={{ color: "var(--white)" }}>quality, transparency, and complete customer satisfaction</strong>. Whether it is sales and turnkey installation of commercial air conditioning or LT/HT electrical panel wiring and power backup, we execute every contract with uncompromised precision.
               </p>
               <p className="body-lg muted" style={{ marginTop: "1rem" }}>
-                We combine industry expertise with reliable products and service excellence to support our clients through every stage of their HVAC lifecycle — from design consultation to supply, installation, and after-sales service.
+                We combine technical expertise with prompt service delivery, backing all installations with 24/7 emergency breakdown support and structured Annual Maintenance Contracts (AMC).
               </p>
               <div className="about-badges">
-                <div className="about-badge"><span>📍</span><span>Bengaluru & Hyderabad</span></div>
-                <div className="about-badge"><span>📋</span><span>GST: 29AVMPR6841B1Z8</span></div>
-                <div className="about-badge"><span>🏢</span><span>Est. 2025</span></div>
+                <div className="about-badge"><span>📍</span><span>Bangalore, Karnataka</span></div>
+                <div className="about-badge"><span>📋</span><span>GST: {SHILAX_INFO.gst}</span></div>
+                <div className="about-badge"><span>✨</span><span>Powered by Precision</span></div>
               </div>
             </div>
             <div className="about-mission-vision">
               <div className="mv-card">
                 <div className="mv-icon">🌍</div>
-                <h3 className="heading-md">Our Vision</h3>
+                <h3 className="heading-md">Vision</h3>
                 <p className="muted" style={{ marginTop: "0.75rem", fontSize: "0.95rem", lineHeight: 1.7 }}>
-                  To be a trusted and innovative leader in the HVAC industry by delivering sustainable and efficient climate control solutions across India.
+                  Setting the standard in electrical and HVAC solutions through exceptional quality and ethical leadership across commercial and industrial domains.
                 </p>
               </div>
               <div className="mv-card">
                 <div className="mv-icon">🎯</div>
-                <h3 className="heading-md">Our Mission</h3>
+                <h3 className="heading-md">Mission</h3>
                 <p className="muted" style={{ marginTop: "0.75rem", fontSize: "0.95rem", lineHeight: 1.7 }}>
-                  To provide top-quality HVAC systems and project services that exceed customer expectations through professionalism, innovation, and integrity.
+                  Powering spaces with high-standard installations and long-lasting service. Lowering environmental impact with green, energy-smart solutions. Delivering on time, every time, with prompt and supportive service.
                 </p>
               </div>
             </div>
@@ -74,19 +73,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Founder */}
+      {/* Corporate Philosophy */}
       <section className="section bg-section-alt">
         <div className="container">
           <div className="founder-card">
             <div className="founder-quote-icon">&quot;</div>
             <blockquote className="founder-quote">
-              At ROCK TEMP, we believe in building long-term partnerships through our commitment to quality, timely delivery, and customer satisfaction. We aim to create a more comfortable and efficient environment for every client we serve.
+              At SHILAX, our guiding principle is rooted in quality, transparency, and customer satisfaction. We power spaces with high-standard installations, energy-smart solutions, and dependable 24/7 support.
             </blockquote>
             <div className="founder-info">
-              <div className="founder-avatar">RR</div>
+              <div className="founder-avatar">SX</div>
               <div>
-                <div className="founder-name">Rajesh Rajan</div>
-                <div className="founder-title muted">Founder, Rock Temp</div>
+                <div className="founder-name">SHILAX Team</div>
+                <div className="founder-title muted">Powered by Precision — Bangalore</div>
               </div>
             </div>
           </div>
@@ -97,8 +96,8 @@ export default function AboutPage() {
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <span className="section-badge">⭐ Core Values</span>
-            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>What We Stand For</h2>
+            <span className="section-badge">⭐ Why Choose Shilax</span>
+            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>Our Core Pillars</h2>
             <div className="divider-teal" />
           </div>
           <div className="grid-4">
@@ -117,8 +116,8 @@ export default function AboutPage() {
       <section className="section bg-section-alt">
         <div className="container">
           <div className="section-header">
-            <span className="section-badge">📅 Our Journey</span>
-            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>Milestones</h2>
+            <span className="section-badge">📅 Company Highlights</span>
+            <h2 className="heading-xl" style={{ margin: "1rem 0 0.5rem" }}>Our Capabilities</h2>
             <div className="divider-teal" />
           </div>
           <div className="timeline">
@@ -139,8 +138,8 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="section">
         <div className="container" style={{ textAlign: "center" }}>
-          <h2 className="heading-xl" style={{ marginBottom: "1rem" }}>Ready to Partner with Rock Temp?</h2>
-          <p className="body-lg muted" style={{ marginBottom: "2rem" }}>Let us bring our expertise to your next project.</p>
+          <h2 className="heading-xl" style={{ marginBottom: "1rem" }}>Ready to Experience Precision Engineering?</h2>
+          <p className="body-lg muted" style={{ marginBottom: "2rem" }}>Contact Shilax for AC, Electrical, and AMC Maintenance services.</p>
           <Link href="/contact" className="btn btn-primary btn-lg">Get in Touch →</Link>
         </div>
       </section>
@@ -156,7 +155,7 @@ export default function AboutPage() {
         .founder-quote-icon { font-size: 6rem; color: var(--teal); opacity: 0.3; line-height: 0.5; margin-bottom: 1.5rem; font-family: serif; }
         .founder-quote { font-size: 1.2rem; line-height: 1.8; color: var(--white); font-style: italic; margin-bottom: 2rem; }
         .founder-info { display: flex; align-items: center; justify-content: center; gap: 1rem; }
-        .founder-avatar { width: 3rem; height: 3rem; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--teal)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; }
+        .founder-avatar { width: 3rem; height: 3rem; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--teal)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; color: white; }
         .founder-name { font-weight: 700; font-family: var(--font-display); }
         .founder-title { font-size: 0.875rem; }
         .timeline { display: flex; flex-direction: column; gap: 0; max-width: 700px; margin: 0 auto; position: relative; padding-left: 2rem; border-left: 2px solid var(--border); }

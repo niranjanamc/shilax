@@ -85,6 +85,6 @@ export const SHILAX_INFO = {
   gst: "29BWAPS8842R2ZD",
   phone: "+91 99865 82123",
   email: "shilaxbangalore@yahoo.com",
-  address: "No. 7, 2nd Floor, LN House, Sai Brindhavan Elite, Bidrahalli Cheemasandra Main Road, Bidrahalli, Virgonagar Post, Bangalore 560049",
+  address: "No.07 K.No.2577 P.No.24/4, L N House, Virgonagar, Krishna Palace Road, Sai Brindavan Elite, Bidarahalli, Bengaluru, Karnataka, 560049",
   website: "shilax.in"
 };

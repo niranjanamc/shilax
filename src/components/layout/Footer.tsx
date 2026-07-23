@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getImagePath } from "../../utils/imagePath";
+import { SHILAX_INFO } from "@/data/services";
 
 const SERVICES_QUICK = [
   "Air Conditioning Solutions",
@@ -98,7 +99,7 @@ export default function Footer() {
             <ul className="footer-contact-list">
               <li>
                 <span className="fc-icon">📍</span>
-                <span>No. 7, 2nd Floor, LN House, Sai Brindhavan Elite, Bidrahalli Cheemasandra Main Rd, Bidrahalli, Virgonagar Post, Bangalore 560049</span>
+                <span>{SHILAX_INFO.address}</span>
               </li>
               <li>
                 <span className="fc-icon">📞</span>

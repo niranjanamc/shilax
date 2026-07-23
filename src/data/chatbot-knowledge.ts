@@ -4,7 +4,7 @@ COMPANY INFO:
 - Company Name: SHILAX
 - Tagline: Powered by Precision
 - Email: shilaxbangalore@yahoo.com | Phone: +91 99865 82123
-- Address: No. 7, 2nd Floor, LN House, Sai Brindhavan Elite, Bidrahalli Cheemasandra Main Road, Bidrahalli, Virgonagar Post, Bangalore 560049
+- Address: No.07 K.No.2577 P.No.24/4, L N House, Virgonagar, Krishna Palace Road, Sai Brindavan Elite, Bidarahalli, Bengaluru, Karnataka, 560049
 - GST: 29BWAPS8842R2ZD
 - Website: shilax.in
 
@@ -37,7 +37,7 @@ export const CHATBOT_FAQS = [
   { q: "What services does Shilax offer?", a: "Shilax specializes in Air Conditioning Solutions (sales, installation, service, AMC), Electrical Services (wiring, panels, power backup), and 24/7 Repairs & Maintenance." },
   { q: "Who are your major clients?", a: "We proudly serve leading clients including Cinepolis (Bangalore), Fortis Hospital, Sagar Hospital, Metro Brands, Columbia, Centro, Jockey, The Body Shop, and many more." },
   { q: "Do you offer Annual Maintenance Contracts (AMC)?", a: "Yes! We provide both Preventive and Comprehensive AMC contracts with 24/7 emergency breakdown support for AC and electrical systems." },
-  { q: "Where is Shilax located?", a: "Our registered office is at No. 7, 2nd Floor, LN House, Sai Brindhavan Elite, Bidrahalli, Bangalore 560049. You can reach us at +91 99865 82123." },
+  { q: "Where is Shilax located?", a: "Our registered office is at No.07 K.No.2577 P.No.24/4, L N House, Virgonagar, Krishna Palace Road, Sai Brindavan Elite, Bidarahalli, Bengaluru, Karnataka, 560049. You can reach us at +91 99865 82123." },
 ];
 
 export const QUICK_REPLIES = [

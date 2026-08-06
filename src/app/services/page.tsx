@@ -3,8 +3,21 @@ import Link from "next/link";
 import { SERVICES } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "Air Conditioning & Electrical Services | SHILAX",
-  description: "Complete AC sales, turnkey installation, 24/7 breakdown maintenance, AMC contracts, and electrical panel wiring across Bangalore.",
+  title: "Commercial HVAC, Chillers, AHU & Central AC Services",
+  description: "Turnkey Commercial HVAC solutions in Bangalore & South India. Water/Air-Cooled Chillers, Air Handling Units (AHU), VRV/VRF systems, 24/7 Breakdown Support, AMC Maintenance Contracts & Electrical Panel Wiring.",
+  keywords: [
+    "Commercial HVAC Services Bangalore",
+    "Chiller Plant Installation South India",
+    "Air Handling Unit AHU Maintenance",
+    "Centralized Air Conditioning Installation",
+    "VRV VRF AC Contractor Bangalore",
+    "HVAC AMC Contracts Bangalore",
+    "24/7 AC Breakdown Service Bengaluru",
+    "Cleanroom HVAC System Healthcare",
+  ],
+  alternates: {
+    canonical: "https://shilax.in/services/",
+  },
 };
 
 export default function ServicesPage() {
@@ -40,50 +53,22 @@ export default function ServicesPage() {
                     ))}
                   </div>
                 </div>
-                <div className="svc-cta">
-                  <Link href="/contact" className="btn btn-outline btn-sm">Get Proposal →</Link>
-                </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* AMC & 24/7 Support Highlight */}
-      <section className="section bg-section-alt">
-        <div className="container">
-          <div className="energy-highlight-card">
-            <div className="eh-icon">🛠️</div>
-            <div>
-              <h2 className="heading-xl" style={{ marginBottom: "0.75rem" }}>
-                Annual Maintenance Contracts (AMC) — <span className="gradient-text-amber">24/7 Support</span>
-              </h2>
-              <p className="body-lg muted" style={{ marginBottom: "1.5rem" }}>
-                Keep your critical HVAC and electrical infrastructure operating without interruption. SHILAX provides both Preventive and Comprehensive AMC plans with guaranteed response times.
-              </p>
-              <Link href="/contact" className="btn btn-primary">Request an AMC Plan Quote →</Link>
+          <div style={{ marginTop: "4rem", textAlign: "center", padding: "3rem", background: "var(--surface)", borderRadius: "var(--radius-lg)", border: "1px solid var(--border)" }}>
+            <h3 className="heading-xl" style={{ marginBottom: "1rem" }}>Need a Custom HVAC or Electrical Quote?</h3>
+            <p className="body-lg muted" style={{ maxWidth: 600, margin: "0 auto 2rem" }}>
+              Speak directly with our engineering team for site surveys, heat load calculations, and tailored AMC proposals.
+            </p>
+            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
+              <Link href="/contact" className="btn btn-primary btn-lg">Request Project Proposal →</Link>
+              <a href="tel:+919986582123" className="btn btn-secondary btn-lg">📞 Call +91 99865 82123</a>
             </div>
           </div>
         </div>
       </section>
-
-      <style>{`
-        .service-detail-card { display: flex; gap: 2rem; background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; transition: var(--transition); align-items: flex-start; }
-        .service-detail-card:hover { border-color: rgba(0,194,203,0.3); box-shadow: var(--shadow-teal); }
-        .svc-icon-col { flex-shrink: 0; }
-        .svc-content { flex: 1; }
-        .svc-cta { flex-shrink: 0; padding-top: 0.5rem; }
-        .svc-details-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
-        .svc-detail-item { font-size: 0.875rem; color: var(--muted); display: flex; gap: 0.5rem; align-items: flex-start; }
-        .energy-highlight-card { display: flex; gap: 2.5rem; align-items: flex-start; background: linear-gradient(135deg, rgba(245,166,35,0.08) 0%, rgba(30,111,217,0.08) 100%); border: 1px solid rgba(245,166,35,0.2); border-radius: var(--radius-xl); padding: 3rem; }
-        .eh-icon { font-size: 4rem; flex-shrink: 0; }
-        @media (max-width: 768px) {
-          .service-detail-card { flex-direction: column; }
-          .svc-details-grid { grid-template-columns: 1fr; }
-          .energy-highlight-card { flex-direction: column; gap: 1.5rem; }
-          .svc-cta { width: 100%; }
-        }
-      `}</style>
     </>
   );
 }

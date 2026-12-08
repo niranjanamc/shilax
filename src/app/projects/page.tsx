@@ -1,52 +1,126 @@
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import Link from "next/link";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Client Portfolio & Projects | SHILAX",
-  description: "Explore SHILAX's project portfolio across Malls, Multiplex Theatres (Cinepolis), Hospitals (Fortis, Sagar), Commercial Offices, and Industrial Plants in Bangalore.",
-};
+export const metadata = buildPageMetadata({
+  title: "Commercial HVAC & Electrical Projects",
+  description:
+    "Explore SHILAX commercial HVAC & electrical projects for Cinépolis, Fortis Hospital, Sagar Hospital & leading retail malls across Bengaluru.",
+  path: "/projects/",
+  keywords: [
+    "SHILAX HVAC Projects Bangalore",
+    "Cinepolis AC Maintenance Contractor",
+    "Fortis Hospital HVAC AMC",
+    "Sagar Hospital Climate Control",
+    "Retail Mall HVAC Electrical Bangalore",
+  ],
+});
 
 const SHILAX_PROJECTS = [
-  { name: "Cinepolis Multiplex — Bangalore", category: "Theatre AC & Electrical" },
-  { name: "Fortis Hospital — Bangalore", category: "Healthcare HVAC & Power AMC" },
-  { name: "Sagar Hospital — Bangalore", category: "Medical Climate & Electrical AMC" },
-  { name: "Metro Brands & Columbia Malls", category: "Turnkey Commercial AC & Electrical" },
+  {
+    name: "Cinépolis Multiplex — Bengaluru",
+    sector: "Entertainment & Multiplexes",
+    category: "Theatre AC & Electrical AMC",
+    scope:
+      "High-capacity auditorium climate control, acoustic airflow balancing, AHU maintenance, LT panel servicing, and 24/7 rapid breakdown response during peak show hours.",
+    serviceLink: "/services/chiller-ahu-hvac/",
+    serviceLabel: "Chillers & AHU Systems",
+  },
+  {
+    name: "Fortis Hospital — Bengaluru",
+    sector: "Healthcare & Super-Specialty",
+    category: "Critical HVAC & Power AMC",
+    scope:
+      "Preventive & comprehensive HVAC maintenance supporting cleanroom zones, ICU air handling filtration, chiller efficiency optimization, and uninterrupted emergency backup electrical checks.",
+    serviceLink: "/services/hvac-amc-breakdown/",
+    serviceLabel: "24/7 Hospital AMC",
+  },
+  {
+    name: "Sagar Hospital — Bengaluru",
+    sector: "Healthcare & Medical Infrastructure",
+    category: "Medical Climate & Electrical Support",
+    scope:
+      "Structured Annual Maintenance Contract (AMC) for centralized air conditioning, AHU coil & filter sanitation, distribution panels, and round-the-clock fault escalation.",
+    serviceLink: "/services/hvac-amc-breakdown/",
+    serviceLabel: "Preventive AMC Coverage",
+  },
+  {
+    name: "Metro Brands, Centro, Jockey, Columbia & The Body Shop",
+    sector: "Malls & Flagship Retail Stores",
+    category: "Turnkey Retail HVAC & Electrical",
+    scope:
+      "Turnkey VRV/VRF and ducted split AC installations, aesthetic concealed electrical wiring, distribution boards, lighting circuits, and multi-store AMC coverage across high-traffic malls.",
+    serviceLink: "/services/electrical-lt-ht-panels/",
+    serviceLabel: "Turnkey Electrical & AC",
+  },
 ];
 
 export default function ProjectsPage() {
   return (
     <>
+      <WebPageJsonLd
+        type="CollectionPage"
+        name="Commercial HVAC & Electrical Projects Portfolio"
+        description="SHILAX client portfolio across hospitals, multiplexes, malls, and industrial plants in Bengaluru and South India."
+        url="https://shilax.in/projects/"
+      />
       <section className="page-hero">
         <div className="container">
+          <Breadcrumbs
+            items={[
+              { name: "Home", url: "https://shilax.in/" },
+              { name: "Projects", url: "https://shilax.in/projects/" },
+            ]}
+          />
           <span className="section-badge">📁 Projects &amp; Clients</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>Precision Engineering Portfolio</h1>
-          <p className="body-lg muted" style={{ maxWidth: 600 }}>
-            A proven track record of turnkey AC sales, panel installations, and 24/7 AMC breakdown maintenance for Bangalore&apos;s leading brands.
+          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>
+            Commercial HVAC &amp; Electrical Project Portfolio
+          </h1>
+          <p className="body-lg muted" style={{ maxWidth: 640 }}>
+            A proven execution record across turnkey AC installations, LT/HT panel engineering, and 24/7 AMC breakdown maintenance for Bengaluru&apos;s leading healthcare, cinema, and retail brands.
           </p>
         </div>
         <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
       </section>
 
       <section className="section">
-        <div className="container" style={{ textAlign: "center" }}>
-          <div className="coming-soon-card">
-            <div style={{ fontSize: "4rem", marginBottom: "1rem" }}>🏆</div>
-            <h2 className="heading-xl" style={{ marginBottom: "1rem" }}>Featured Client Credentials</h2>
-            <p className="body-lg muted" style={{ maxWidth: 540, margin: "0 auto 2rem" }}>
-              SHILAX is proud to serve prestigious venues including Cinepolis, Fortis Hospital, Sagar Hospital, Metro Brands, Centro, Jockey, The Body Shop, and more.
+        <div className="container">
+          <div className="section-header">
+            <span className="section-badge">🏆 Featured Client Credentials</span>
+            <h2 className="heading-xl" style={{ margin: "1rem 0 0.75rem" }}>
+              Engineered for High-Uptime Environments
+            </h2>
+            <p className="body-lg muted" style={{ maxWidth: 640, margin: "0 auto" }}>
+              Every deployment is backed by GST-compliant transparent billing, certified technicians, and 24/7 SLA-driven breakdown coverage.
             </p>
-            <div className="project-placeholder-grid">
-              {SHILAX_PROJECTS.map((p) => (
-                <div key={p.name} className="project-placeholder-card">
-                  <div className="pp-shimmer" />
-                  <div className="pp-label">{p.name}</div>
-                  <div className="pp-tag">
-                    <span className="tag">{p.category}</span>
-                  </div>
+          </div>
+
+          <div className="projects-grid">
+            {SHILAX_PROJECTS.map((p) => (
+              <article key={p.name} className="card project-card">
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+                  <span className="tag">{p.category}</span>
+                  <span className="body-sm muted">{p.sector}</span>
                 </div>
-              ))}
-            </div>
-            <Link href="/contact" className="btn btn-primary btn-lg" style={{ marginTop: "3rem" }}>
+                <h3 className="heading-md" style={{ marginBottom: "0.75rem" }}>{p.name}</h3>
+                <p className="body-sm muted" style={{ lineHeight: 1.7, marginBottom: "1.5rem" }}>
+                  {p.scope}
+                </p>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid var(--border)", paddingTop: "1rem" }}>
+                  <Link href={p.serviceLink} style={{ color: "var(--teal)", fontSize: "0.875rem", fontWeight: 600 }}>
+                    {p.serviceLabel} →
+                  </Link>
+                  <Link href="/contact/" className="btn btn-outline btn-sm">
+                    Request Reference
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div style={{ textAlign: "center", marginTop: "3.5rem" }}>
+            <Link href="/contact/" className="btn btn-primary btn-lg">
               Discuss Your Facility Requirements →
             </Link>
           </div>
@@ -54,14 +128,9 @@ export default function ProjectsPage() {
       </section>
 
       <style>{`
-        .coming-soon-card { padding: 2rem 0; }
-        .project-placeholder-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 700px; margin: 2.5rem auto 0; }
-        .project-placeholder-card { background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; text-align: left; }
-        .pp-shimmer { height: 140px; background: linear-gradient(90deg, var(--navy-3) 25%, var(--glass-hover) 50%, var(--navy-3) 75%); background-size: 200% 100%; animation: shimmer 2s infinite; }
-        .pp-label { padding: 1rem 1.25rem 0.25rem; font-weight: 700; font-size: 0.95rem; color: var(--white); }
-        .pp-tag { padding: 0.25rem 1.25rem 1rem; }
-        .tag { font-size: 0.75rem; color: var(--teal); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-        @media (max-width: 600px) { .project-placeholder-grid { grid-template-columns: 1fr; } }
+        .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .project-card { display: flex; flex-direction: column; justify-content: space-between; text-align: left; }
+        @media (max-width: 768px) { .projects-grid { grid-template-columns: 1fr; } }
       `}</style>
     </>
   );

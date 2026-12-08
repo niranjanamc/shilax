@@ -4,6 +4,7 @@ import Image from "next/image";
 import { getImagePath } from "../../utils/imagePath";
 import { useChatbot } from "@/hooks/useChatbot";
 import { QUICK_REPLIES } from "@/data/chatbot-knowledge";
+import { trackEvent } from "@/utils/analytics";
 import { LeadData } from "@/services/emailService";
 
 export default function ChatWidget() {
@@ -28,7 +29,7 @@ export default function ChatWidget() {
         <div className="chat-window" id="chat-window">
           <div className="chat-header">
             <div className="chat-avatar-wrap">
-              <img src={getImagePath("/images/aria-avatar.png")} alt="Aria" className="chat-avatar" />
+              <Image src={getImagePath("/images/aria-avatar.webp")} alt="Aria — SHILAX HVAC AI Advisor" width={44} height={44} className="chat-avatar" />
               <span className="chat-online-dot" />
             </div>
             <div className="chat-header-info">
@@ -42,14 +43,14 @@ export default function ChatWidget() {
             {messages.map((msg, i) => (
               <div key={i} className={`chat-msg ${msg.role === "user" ? "user" : "aria"}`}>
                 {msg.role === "aria" && (
-                  <img src={getImagePath("/images/aria-avatar.png")} alt="Aria" className="msg-avatar" />
+                  <Image src={getImagePath("/images/aria-avatar.webp")} alt="Aria AI Advisor" width={28} height={28} className="msg-avatar" />
                 )}
                 <div className="msg-bubble">{msg.text}</div>
               </div>
             ))}
             {isLoading && (
               <div className="chat-msg aria">
-                <img src={getImagePath("/images/aria-avatar.png")} alt="Aria" className="msg-avatar" />
+                <Image src={getImagePath("/images/aria-avatar.webp")} alt="Aria AI Advisor" width={28} height={28} className="msg-avatar" />
                 <div className="msg-bubble typing"><span /><span /><span /></div>
               </div>
             )}
@@ -71,7 +72,14 @@ export default function ChatWidget() {
           {/* WhatsApp after lead */}
           {phase === "lead_sent" && (
             <div className="chat-wa-bar">
-              <a href={getWhatsApp()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" style={{ width: "100%", justifyContent: "center" }}>
+              <a
+                href={getWhatsApp()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-whatsapp"
+                style={{ width: "100%", justifyContent: "center" }}
+                onClick={() => trackEvent("click_whatsapp", { source: "chatbot" })}
+              >
                 <span>📱</span> Continue on WhatsApp
               </a>
             </div>
@@ -113,7 +121,7 @@ export default function ChatWidget() {
         .chat-header-info { flex: 1; }
         .chat-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: white; }
         .chat-status { font-size: 0.75rem; color: rgba(255,255,255,0.8); }
-        .chat-close { background: rgba(255,255,255,0.2); border: none; color: white; width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; font-size: 0.875rem; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .chat-close { background: rgba(255,255,255,0.2); border: none; color: white; width: 2.75rem; height: 2.75rem; border-radius: 50%; cursor: pointer; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
         .chat-close:hover { background: rgba(255,255,255,0.3); }
 
         .chat-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
@@ -130,7 +138,7 @@ export default function ChatWidget() {
         .typing span:nth-child(3) { animation-delay: 0.4s; }
 
         .quick-replies { padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; border-top: 1px solid var(--border); flex-shrink: 0; }
-        .quick-reply-btn { background: var(--glass); border: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; padding: 0.375rem 0.75rem; border-radius: 100px; cursor: pointer; transition: var(--transition); font-family: var(--font-body); }
+        .quick-reply-btn { background: var(--glass); border: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; padding: 0.5rem 0.875rem; min-height: 38px; border-radius: 100px; cursor: pointer; transition: var(--transition); font-family: var(--font-body); }
         .quick-reply-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-glow); }
 
         .chat-input-bar { display: flex; gap: 0.5rem; padding: 1rem; border-top: 1px solid var(--border); flex-shrink: 0; }
@@ -160,6 +168,7 @@ function LeadForm({ onSubmit, onSkip }: { onSubmit: (d: LeadData) => void; onSki
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    trackEvent("generate_lead", { source: "chatbot", industry: form.industry || "unspecified" });
     await onSubmit(form as LeadData);
     setSubmitting(false);
   };

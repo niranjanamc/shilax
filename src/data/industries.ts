@@ -4,7 +4,8 @@ export const INDUSTRIES = [
     title: "Malls, Retail & Theatres",
     subtitle: "High-Traffic Commercial Cooling & Electrical",
     description: "SHILAX powers premier retail destinations and entertainment complexes — including Cinepolis (Bangalore), Metro Brands, Columbia, Centro, Jockey, and The Body Shop — with robust AC installations and power management.",
-    image: "/images/industries/commercial.png",
+    image: "/images/industries/commercial.webp",
+    alt: "Commercial HVAC air conditioning and electrical installation for shopping malls and multiplexes in Bengaluru",
     icon: "🛍️",
     solutions: [
       "Commercial AC Sales & Turnkey Installation",
@@ -20,7 +21,8 @@ export const INDUSTRIES = [
     title: "Hospitals & Healthcare",
     subtitle: "Critical Climate & Power Infrastructure",
     description: "Healthcare facilities demand 100% uptime and precise climate control. SHILAX is trusted by Fortis Hospital and Sagar Hospital for specialized AC installations, cleanroom climate, and emergency electrical maintenance.",
-    image: "/images/industries/hotel.png",
+    image: "/images/industries/hotel.webp",
+    alt: "Hospital cleanroom HVAC, AHU filtration, and emergency power infrastructure by SHILAX",
     icon: "🏥",
     solutions: [
       "Hospital Cleanroom & ICU Air Conditioning",
@@ -36,7 +38,8 @@ export const INDUSTRIES = [
     title: "Industries & Offices",
     subtitle: "Turnkey AC & Electrical Engineering",
     description: "SHILAX delivers end-to-end electrical wiring, panel installations, commercial AC setup, and power backup for manufacturing plants, commercial office spaces, schools, and residential complexes across Bangalore.",
-    image: "/images/industries/manufacturing.png",
+    image: "/images/industries/manufacturing.webp",
+    alt: "Industrial chiller plant, ventilation, and LT/HT electrical panel engineering by SHILAX",
     icon: "🏭",
     solutions: [
       "Turnkey Electrical & Panel Wiring",

@@ -1,118 +1,110 @@
 import React from "react";
+import { HVAC_FAQS } from "@/data/faq";
+import { SERVICES, SHILAX_INFO } from "@/data/services";
+
+const BASE_URL = "https://shilax.in";
+
+function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
 
 export function LocalBusinessJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": ["HVACBusiness", "LocalBusiness"],
-    "@id": "https://shilax.in/#organization",
-    "name": "SHILAX",
-    "legalName": "SHILAX Precision Engineering & HVAC Services",
-    "alternateName": ["Shilax Bangalore", "Shilax Air Conditioning", "Shilax HVAC South India"],
-    "url": "https://shilax.in",
-    "logo": "https://shilax.in/images/logo.png",
-    "image": [
-      "https://shilax.in/images/social_cover_banner.png",
-      "https://shilax.in/images/logo.png"
+    "@id": `${BASE_URL}/#organization`,
+    name: SHILAX_INFO.name,
+    legalName: "SHILAX Precision Engineering & HVAC Services",
+    alternateName: ["Shilax Bangalore", "Shilax Air Conditioning", "Shilax HVAC South India"],
+    url: BASE_URL,
+    logo: `${BASE_URL}/images/logo.png`,
+    image: [
+      `${BASE_URL}/images/og-shilax.jpg`,
+      `${BASE_URL}/images/logo.png`,
     ],
-    "description": "Premier provider of Commercial HVAC Engineering, Chiller Plant Maintenance, Air Handling Units (AHU), Centralized Air Conditioning, Turnkey AC Installation, 24/7 Breakdown Support, and Electrical Panel Services in Bangalore & South India.",
-    "telephone": "+919986582123",
-    "email": "shilaxbangalore@yahoo.com",
-    "vatID": "29BWAPS8842R2ZD",
-    "priceRange": "₹₹₹",
-    "address": {
+    description:
+      "Premier provider of Commercial HVAC Engineering, Chiller Plant Maintenance, Air Handling Units (AHU), Centralized Air Conditioning, Turnkey AC Installation, 24/7 Breakdown Support, and LT/HT Electrical Panel Services in Bangalore & South India.",
+    telephone: "+919986582123",
+    email: SHILAX_INFO.email,
+    vatID: SHILAX_INFO.gst,
+    priceRange: "₹₹₹",
+    address: {
       "@type": "PostalAddress",
-      "streetAddress": "No.07 K.No.2577 P.No.24/4, L N House, Virgonagar, Krishna Palace Road, Sai Brindavan Elite, Bidarahalli",
-      "addressLocality": "Bengaluru",
-      "addressRegion": "Karnataka",
-      "postalCode": "560049",
-      "addressCountry": "IN"
+      streetAddress:
+        "No.07 K.No.2577 P.No.24/4, L N House, Virgonagar, Krishna Palace Road, Sai Brindavan Elite, Bidarahalli",
+      addressLocality: "Bengaluru",
+      addressRegion: "Karnataka",
+      postalCode: "560049",
+      addressCountry: "IN",
     },
-    "geo": {
+    geo: {
       "@type": "GeoCoordinates",
-      "latitude": 13.0189,
-      "longitude": 77.7121
+      latitude: 13.0189,
+      longitude: 77.7121,
     },
-    "openingHoursSpecification": [
+    openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "00:00",
-        "closes": "23:59"
-      }
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "00:00",
+        closes: "23:59",
+      },
     ],
-    "areaServed": [
-      { "@type": "City", "name": "Bengaluru", "sameAs": "https://en.wikipedia.org/wiki/Bangalore" },
-      { "@type": "City", "name": "Bangalore" },
-      { "@type": "State", "name": "Karnataka" },
-      { "@type": "State", "name": "Tamil Nadu" },
-      { "@type": "State", "name": "Telangana" },
-      { "@type": "State", "name": "Andhra Pradesh" },
-      { "@type": "State", "name": "Kerala" },
-      { "@type": "AdministrativeArea", "name": "South India" }
+    areaServed: [
+      { "@type": "City", name: "Bengaluru", sameAs: "https://en.wikipedia.org/wiki/Bangalore" },
+      { "@type": "City", name: "Bangalore" },
+      { "@type": "State", name: "Karnataka" },
+      { "@type": "State", name: "Tamil Nadu" },
+      { "@type": "State", name: "Telangana" },
+      { "@type": "State", name: "Andhra Pradesh" },
+      { "@type": "State", name: "Kerala" },
+      { "@type": "AdministrativeArea", name: "South India" },
     ],
-    "hasOfferCatalog": {
+    hasOfferCatalog: {
       "@type": "OfferCatalog",
-      "name": "HVAC & Electrical Engineering Services",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Commercial HVAC & Centralized Air Conditioning",
-            "description": "Turnkey design, supply, sizing, and installation of Centralized AC, Chiller Plants, AHU, VRV/VRF, and Packaged AC units for Malls, Hospitals, IT Parks & Theatres."
-          }
+      name: "HVAC & Electrical Engineering Services",
+      itemListElement: SERVICES.map((svc) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: svc.title,
+          description: svc.description,
         },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Chiller Plant Maintenance & Overhaul",
-            "description": "Water-cooled and air-cooled chiller servicing, compressor repairs, condenser descaling, and efficiency upgrades across South India."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Air Handling Unit (AHU) & Ducting Solutions",
-            "description": "Custom GI/PI duct fabrication, AHU motor maintenance, filter replacement, and cleanroom air balance for healthcare and cleanroom facilities."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "HVAC Annual Maintenance Contracts (AMC)",
-            "description": "Comprehensive & Preventive AMC packages for commercial buildings with guaranteed 24/7 breakdown call-outs and zero downtime assurance."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "24/7 Emergency AC Breakdown Repair",
-            "description": "Round-the-clock rapid response team for AC system failures, electrical panel trips, and cooling emergencies in Bangalore."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "LT/HT Electrical Panel Installation & Power Backup",
-            "description": "High-standard electrical cabling, distribution boards, LT/HT panel wiring, and generator power backup integration."
-          }
-        }
-      ]
+      })),
     },
-    "sameAs": [
-      "https://shilax.in"
-    ]
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+    />
+  );
+}
+
+export function WebSiteJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${BASE_URL}/#website`,
+    url: `${BASE_URL}/`,
+    name: "SHILAX — Commercial HVAC & Electrical Solutions",
+    publisher: { "@id": `${BASE_URL}/#organization` },
+    inLanguage: "en-IN",
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
     />
   );
 }
@@ -121,46 +113,107 @@ export function HvacFaqJsonLd() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What commercial HVAC services does SHILAX provide in Bangalore & South India?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "SHILAX specializes in end-to-end commercial HVAC solutions including Water-Cooled & Air-Cooled Chiller installations, Air Handling Unit (AHU) motor & duct servicing, VRV/VRF multi-zone system setup, turnkey Centralized Air Conditioning, LT/HT electrical panels, and 24/7 emergency breakdown support across Bangalore, Karnataka, and South India."
-        }
+    mainEntity: HVAC_FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
       },
-      {
-        "@type": "Question",
-        "name": "Does SHILAX offer 24/7 emergency breakdown support for AC and Chillers?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes! SHILAX operates a dedicated 24/7 breakdown support desk for emergency AC, Chiller, and Electrical panel failures in critical environments like Hospitals, Multiplex Theatres, Shopping Malls, and Manufacturing Plants in Bangalore."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is included in a SHILAX HVAC Annual Maintenance Contract (AMC)?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "SHILAX HVAC AMC covers scheduled preventive maintenance, chemical coil cleaning, compressor health audits, AHU filter cleaning, electrical safety checks, gas refilling, and priority 24/7 breakdown call-outs with SLA-backed response times."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Which industries does SHILAX serve in South India?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "SHILAX serves Multiplex Cinema Chains (e.g. Cinépolis), Super-specialty Hospitals (e.g. Fortis Healthcare), Shopping Malls, Commercial Office Complexes, IT Tech Parks, and Industrial Plants throughout South India."
-        }
-      }
-    ]
+    })),
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
+    />
+  );
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] }) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+    />
+  );
+}
+
+export function ServiceJsonLd({
+  name,
+  description,
+  url,
+  serviceType,
+}: {
+  name: string;
+  description: string;
+  url: string;
+  serviceType: string;
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url,
+    serviceType,
+    provider: { "@id": `${BASE_URL}/#organization` },
+    areaServed: [
+      { "@type": "City", name: "Bengaluru" },
+      { "@type": "AdministrativeArea", name: "South India" },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+    />
+  );
+}
+
+export function WebPageJsonLd({
+  type = "WebPage",
+  name,
+  description,
+  url,
+}: {
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  name: string;
+  description: string;
+  url: string;
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": type,
+    name,
+    description,
+    url,
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    about: { "@id": `${BASE_URL}/#organization` },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
     />
   );
 }

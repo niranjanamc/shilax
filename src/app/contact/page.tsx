@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
-import { sendContactForm, getWhatsAppUrl } from "@/services/emailService";
+import { sendContactForm } from "@/services/emailService";
 import { SHILAX_INFO } from "@/data/services";
+import { trackEvent } from "@/utils/analytics";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", industry: "", message: "" });
@@ -14,6 +16,9 @@ export default function ContactPage() {
     e.preventDefault();
     setStatus("sending");
     const ok = await sendContactForm(form);
+    if (ok) {
+      trackEvent("generate_lead", { source: "contact_form", industry: form.industry || "unspecified" });
+    }
     setStatus(ok ? "sent" : "error");
   };
 
@@ -23,8 +28,14 @@ export default function ContactPage() {
     <>
       <section className="page-hero">
         <div className="container">
+          <Breadcrumbs
+            items={[
+              { name: "Home", url: "https://shilax.in/" },
+              { name: "Contact", url: "https://shilax.in/contact/" },
+            ]}
+          />
           <span className="section-badge">📞 Contact SHILAX</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>Let&apos;s Discuss Your AC &amp; Electrical Project</h1>
+          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>Contact Us for HVAC &amp; Electrical Solutions</h1>
           <p className="body-lg muted" style={{ maxWidth: 550 }}>
             Tell us about your facility requirements — AC installation, electrical panels, power backup, or AMC breakdown service.
           </p>
@@ -96,7 +107,13 @@ export default function ContactPage() {
                     <button id="contact-submit" type="submit" className="btn btn-primary btn-lg" disabled={status === "sending"} style={{ flex: 1 }}>
                       {status === "sending" ? "Sending..." : "Submit Inquiry →"}
                     </button>
-                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp btn-lg">
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-whatsapp btn-lg"
+                      onClick={() => trackEvent("click_whatsapp", { source: "contact_form" })}
+                    >
                       💬 WhatsApp
                     </a>
                   </div>
@@ -107,7 +124,7 @@ export default function ContactPage() {
             {/* Info */}
             <div className="contact-info-col">
               <div className="card" style={{ marginBottom: "1.5rem" }}>
-                <h3 className="heading-md" style={{ marginBottom: "1.25rem" }}>Company Contact</h3>
+                <h2 className="heading-md" style={{ marginBottom: "1.25rem" }}>Company Contact</h2>
                 <div className="contact-info-list">
                   <div className="ci-item">
                     <span className="ci-icon">📍</span>
@@ -120,14 +137,26 @@ export default function ContactPage() {
                     <span className="ci-icon">📞</span>
                     <div>
                       <div className="ci-label">Phone</div>
-                      <a href="tel:+919986582123" className="ci-value">{SHILAX_INFO.phone}</a>
+                      <a
+                        href="tel:+919986582123"
+                        className="ci-value"
+                        onClick={() => trackEvent("click_phone", { source: "contact_card" })}
+                      >
+                        {SHILAX_INFO.phone}
+                      </a>
                     </div>
                   </div>
                   <div className="ci-item">
                     <span className="ci-icon">✉️</span>
                     <div>
                       <div className="ci-label">Email</div>
-                      <a href={`mailto:${SHILAX_INFO.email}`} className="ci-value">{SHILAX_INFO.email}</a>
+                      <a
+                        href={`mailto:${SHILAX_INFO.email}`}
+                        className="ci-value"
+                        onClick={() => trackEvent("click_email", { source: "contact_card" })}
+                      >
+                        {SHILAX_INFO.email}
+                      </a>
                     </div>
                   </div>
                   <div className="ci-item">
@@ -141,13 +170,34 @@ export default function ContactPage() {
               </div>
 
               <div className="card">
-                <h3 className="heading-md" style={{ marginBottom: "1rem" }}>Direct Connection</h3>
+                <h2 className="heading-md" style={{ marginBottom: "1rem" }}>Direct Connection</h2>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                  <a href={`tel:${SHILAX_INFO.phone}`} className="btn btn-outline" style={{ textAlign: "center", justifyContent: "center" }}>📞 Call {SHILAX_INFO.phone}</a>
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" style={{ justifyContent: "center" }}>
+                  <a
+                    href="tel:+919986582123"
+                    className="btn btn-outline"
+                    style={{ textAlign: "center", justifyContent: "center" }}
+                    onClick={() => trackEvent("click_phone", { source: "contact_direct" })}
+                  >
+                    📞 Call {SHILAX_INFO.phone}
+                  </a>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-whatsapp"
+                    style={{ justifyContent: "center" }}
+                    onClick={() => trackEvent("click_whatsapp", { source: "contact_direct" })}
+                  >
                     💬 WhatsApp Us Now
                   </a>
-                  <a href={`mailto:${SHILAX_INFO.email}`} className="btn btn-outline" style={{ textAlign: "center", justifyContent: "center" }}>✉️ Email Us</a>
+                  <a
+                    href={`mailto:${SHILAX_INFO.email}`}
+                    className="btn btn-outline"
+                    style={{ textAlign: "center", justifyContent: "center" }}
+                    onClick={() => trackEvent("click_email", { source: "contact_direct" })}
+                  >
+                    ✉️ Email Us
+                  </a>
                 </div>
               </div>
             </div>

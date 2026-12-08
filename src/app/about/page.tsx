@@ -1,30 +1,68 @@
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import Link from "next/link";
 import { CORE_VALUES, SHILAX_INFO } from "@/data/services";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "About SHILAX | Powered by Precision — Bangalore",
-  description: "Learn about SHILAX — trusted provider of Air Conditioning, Electrical & Energy Management Services across Bangalore.",
-};
+export const metadata = buildPageMetadata({
+  title: "About SHILAX | HVAC & Electrical Contractor",
+  description:
+    "Learn about SHILAX, a GST-registered commercial HVAC & electrical engineering contractor in Bengaluru delivering precision & 24/7 AMC support.",
+  path: "/about/",
+  keywords: [
+    "About SHILAX Bangalore",
+    "HVAC Contractor Bengaluru",
+    "Electrical Engineering Company Karnataka",
+    "SHILAX Precision Engineering",
+  ],
+});
 
 const TIMELINE = [
-  { year: "Vision", title: "Founded on Quality", desc: "Established in Bangalore to blend modern engineering technology with reliable execution for commercial & industrial clients." },
-  { year: "Services", title: "AC & Electrical Vertical", desc: "Expanded core offerings to cover turnkey AC installations, LT/HT panel wiring, and 24/7 breakdown maintenance." },
-  { year: "Clients", title: "Serving Industry Leaders", desc: "Proudly partnered with premier clients including Cinepolis, Fortis Hospital, Sagar Hospital, Metro Brands, and Centro." },
-  { year: "Commitment", title: "Powered by Precision", desc: "Continuous commitment to green energy-smart solutions, stringent safety, and 24/7 AMC customer support." },
+  {
+    year: "Vision",
+    title: "Founded on Quality",
+    desc: "Established in Bengaluru to blend modern engineering technology with reliable execution for commercial & industrial clients.",
+  },
+  {
+    year: "Services",
+    title: "AC & Electrical Vertical",
+    desc: "Expanded core offerings to cover Chiller plants, AHU ducting, turnkey AC installations, LT/HT panel wiring, and 24/7 breakdown maintenance.",
+  },
+  {
+    year: "Clients",
+    title: "Serving Industry Leaders",
+    desc: "Proudly partnered with premier clients including Cinépolis, Fortis Hospital, Sagar Hospital, Metro Brands, and Centro.",
+  },
+  {
+    year: "Coverage",
+    title: "Bengaluru & South India",
+    desc: "Committed to green energy-smart solutions, stringent electrical safety, and 24/7 AMC support across Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, and Kerala.",
+  },
 ];
 
 export default function AboutPage() {
   return (
     <>
+      <WebPageJsonLd
+        type="AboutPage"
+        name="About SHILAX — Commercial HVAC & Electrical Engineering"
+        description="About SHILAX Precision Engineering & HVAC Services in Bengaluru, India."
+        url="https://shilax.in/about/"
+      />
       <section className="page-hero">
         <div className="container">
+          <Breadcrumbs
+            items={[
+              { name: "Home", url: "https://shilax.in/" },
+              { name: "About", url: "https://shilax.in/about/" },
+            ]}
+          />
           <span className="section-badge">🏢 About SHILAX</span>
           <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>
-            Powered by <span className="gradient-text">Precision &amp; Trust</span>
+            About SHILAX — Powered by <span className="gradient-text">Precision &amp; Trust</span>
           </h1>
-          <p className="body-lg muted" style={{ maxWidth: 600 }}>
-            Shilax is a trusted provider of Air Conditioning, Electrical, and Energy Management Services based in Bangalore, Karnataka.
+          <p className="body-lg muted" style={{ maxWidth: 620 }}>
+            SHILAX is a GST-registered provider of Commercial Air Conditioning, Electrical, and Energy Management Services headquartered in Bengaluru, serving clients across South India.
           </p>
         </div>
         <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
@@ -36,36 +74,40 @@ export default function AboutPage() {
           <div className="about-overview">
             <div className="about-text">
               <span className="section-badge">Our Story</span>
-              <h2 className="heading-xl" style={{ margin: "1rem 0 1rem" }}>Engineering Reliability &amp; Quality</h2>
+              <h2 className="heading-xl" style={{ margin: "1rem 0 1rem" }}>
+                Engineering Reliability &amp; Quality
+              </h2>
               <div className="divider-teal divider-left" />
               <p className="body-lg muted" style={{ marginTop: "1.25rem" }}>
-                Founded with a vision to blend modern technology with reliability, <strong style={{ color: "var(--white)" }}>SHILAX</strong> has become a preferred partner for Malls, Hospitals, Theatres, Commercial Offices, Industrial Plants, Schools, and Residential clients across Bangalore.
+                Founded with a vision to blend modern technology with reliability,{" "}
+                <strong style={{ color: "var(--white)" }}>SHILAX</strong> has become a preferred partner for Malls, Hospitals, Theatres, Commercial Offices, Industrial Plants, Schools, and Residential clients across Bengaluru and South India (Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, and Kerala).
               </p>
               <p className="body-lg muted" style={{ marginTop: "1rem" }}>
-                Our guiding principle is rooted in <strong style={{ color: "var(--white)" }}>quality, transparency, and complete customer satisfaction</strong>. Whether it is sales and turnkey installation of commercial air conditioning or LT/HT electrical panel wiring and power backup, we execute every contract with uncompromised precision.
+                Our guiding principle is rooted in{" "}
+                <strong style={{ color: "var(--white)" }}>quality, transparency, and complete customer satisfaction</strong>. Whether it is sales and turnkey installation of commercial chiller plants and VRV systems or LT/HT electrical panel wiring and power backup, we execute every contract with uncompromised precision.
               </p>
               <p className="body-lg muted" style={{ marginTop: "1rem" }}>
-                We combine technical expertise with prompt service delivery, backing all installations with 24/7 emergency breakdown support and structured Annual Maintenance Contracts (AMC).
+                We combine technical expertise with prompt service delivery, backing installations with 24/7 emergency breakdown support and structured Annual Maintenance Contracts (AMC).
               </p>
               <div className="about-badges">
-                <div className="about-badge"><span>📍</span><span>Bangalore, Karnataka</span></div>
+                <div className="about-badge"><span>📍</span><span>Bengaluru, Karnataka</span></div>
                 <div className="about-badge"><span>📋</span><span>GST: {SHILAX_INFO.gst}</span></div>
                 <div className="about-badge"><span>✨</span><span>Powered by Precision</span></div>
               </div>
             </div>
             <div className="about-mission-vision">
               <div className="mv-card">
-                <div className="mv-icon">🌍</div>
+                <div className="mv-icon" aria-hidden="true">🌍</div>
                 <h3 className="heading-md">Vision</h3>
                 <p className="muted" style={{ marginTop: "0.75rem", fontSize: "0.95rem", lineHeight: 1.7 }}>
                   Setting the standard in electrical and HVAC solutions through exceptional quality and ethical leadership across commercial and industrial domains.
                 </p>
               </div>
               <div className="mv-card">
-                <div className="mv-icon">🎯</div>
+                <div className="mv-icon" aria-hidden="true">🎯</div>
                 <h3 className="heading-md">Mission</h3>
                 <p className="muted" style={{ marginTop: "0.75rem", fontSize: "0.95rem", lineHeight: 1.7 }}>
-                  Powering spaces with high-standard installations and long-lasting service. Lowering environmental impact with green, energy-smart solutions. Delivering on time, every time, with prompt and supportive service.
+                  Powering spaces with high-standard installations and long-lasting service. Lowering environmental impact with green, energy-smart solutions. Delivering on time, every time.
                 </p>
               </div>
             </div>
@@ -77,15 +119,15 @@ export default function AboutPage() {
       <section className="section bg-section-alt">
         <div className="container">
           <div className="founder-card">
-            <div className="founder-quote-icon">&quot;</div>
+            <div className="founder-quote-icon" aria-hidden="true">&quot;</div>
             <blockquote className="founder-quote">
               At SHILAX, our guiding principle is rooted in quality, transparency, and customer satisfaction. We power spaces with high-standard installations, energy-smart solutions, and dependable 24/7 support.
             </blockquote>
             <div className="founder-info">
-              <div className="founder-avatar">SX</div>
+              <div className="founder-avatar" aria-hidden="true">SX</div>
               <div>
-                <div className="founder-name">SHILAX Team</div>
-                <div className="founder-title muted">Powered by Precision — Bangalore</div>
+                <div className="founder-name">SHILAX Engineering Team</div>
+                <div className="founder-title muted">Powered by Precision — Bengaluru</div>
               </div>
             </div>
           </div>
@@ -101,9 +143,9 @@ export default function AboutPage() {
             <div className="divider-teal" />
           </div>
           <div className="grid-4">
-            {CORE_VALUES.map((v, i) => (
-              <div key={i} className="card-flat" style={{ textAlign: "center" }}>
-                <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>{v.icon}</div>
+            {CORE_VALUES.map((v) => (
+              <div key={v.title} className="card-flat" style={{ textAlign: "center" }}>
+                <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }} aria-hidden="true">{v.icon}</div>
                 <h3 className="heading-md" style={{ marginBottom: "0.75rem" }}>{v.title}</h3>
                 <p className="body-sm muted">{v.description}</p>
               </div>
@@ -121,12 +163,12 @@ export default function AboutPage() {
             <div className="divider-teal" />
           </div>
           <div className="timeline">
-            {TIMELINE.map((t, i) => (
-              <div key={i} className="timeline-item">
+            {TIMELINE.map((t) => (
+              <div key={t.year} className="timeline-item">
                 <div className="timeline-year mono">{t.year}</div>
                 <div className="timeline-dot" />
                 <div className="timeline-content">
-                  <h4 className="heading-md">{t.title}</h4>
+                  <h3 className="heading-md">{t.title}</h3>
                   <p className="body-sm muted" style={{ marginTop: "0.5rem" }}>{t.desc}</p>
                 </div>
               </div>
@@ -138,9 +180,15 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="section">
         <div className="container" style={{ textAlign: "center" }}>
-          <h2 className="heading-xl" style={{ marginBottom: "1rem" }}>Ready to Experience Precision Engineering?</h2>
-          <p className="body-lg muted" style={{ marginBottom: "2rem" }}>Contact Shilax for AC, Electrical, and AMC Maintenance services.</p>
-          <Link href="/contact" className="btn btn-primary btn-lg">Get in Touch →</Link>
+          <h2 className="heading-xl" style={{ marginBottom: "1rem" }}>
+            Ready to Experience Precision Engineering?
+          </h2>
+          <p className="body-lg muted" style={{ marginBottom: "2rem" }}>
+            Contact SHILAX for Commercial HVAC, Electrical, and 24/7 AMC Maintenance services.
+          </p>
+          <Link href="/contact/" className="btn btn-primary btn-lg">
+            Get in Touch →
+          </Link>
         </div>
       </section>
 

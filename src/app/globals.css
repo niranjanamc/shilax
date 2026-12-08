@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Fonts loaded via next/font/google in src/app/layout.tsx (--font-display, --font-body, --font-mono) */
 
 /* ─── DESIGN TOKENS ─────────────────────────────────── */
 :root {
@@ -17,9 +17,9 @@
   --glass:      rgba(255,255,255,0.04);
   --glass-hover:rgba(255,255,255,0.08);
 
-  --font-display: 'Outfit', sans-serif;
-  --font-body:    'Inter', sans-serif;
-  --font-mono:    'JetBrains Mono', monospace;
+  --font-display: var(--font-outfit), 'Outfit', sans-serif;
+  --font-body:    var(--font-inter), 'Inter', sans-serif;
+  --font-mono:    var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
 
   --radius-sm:  6px;
   --radius:     12px;
@@ -310,20 +310,79 @@ h1,h2,h3,h4,h5,h6 { font-family: var(--font-display); font-weight: 700; line-hei
 .animate-float     { animation: float 4s ease-in-out infinite; }
 .animate-spin-slow { animation: spin-slow 12s linear infinite; }
 
-/* ─── SCROLL REVEAL ──────────────────────────────────── */
+/* ─── SCROLL REVEAL (Progressive Enhancement — visible by default) ─── */
 .reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.reveal.visible {
+html.reveal-ready .reveal:not(.visible) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+html.reveal-ready .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+
+/* ─── BREADCRUMBS & FAQ ──────────────────────────────── */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.breadcrumb a { color: var(--teal); }
+.breadcrumb a:hover { text-decoration: underline; }
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.faq-item {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  transition: var(--transition);
+}
+.faq-item[open] {
+  border-color: rgba(0, 194, 203, 0.35);
+  background: var(--glass-hover);
+}
+.faq-question {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.faq-question::after {
+  content: "+";
+  color: var(--teal);
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+.faq-item[open] .faq-question::after {
+  content: "−";
+}
+.faq-answer {
+  margin-top: 0.875rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
 
 /* ─── ICON BOX ───────────────────────────────────────── */
 .icon-box {

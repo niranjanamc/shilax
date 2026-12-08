@@ -1,23 +1,41 @@
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { getImagePath } from "@/utils/imagePath";
 import { INDUSTRIES } from "@/data/industries";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Sectors We Serve | SHILAX",
-  description: "SHILAX delivers Air Conditioning, Electrical & Energy Management solutions for Malls, Theatres, Hospitals, Commercial Offices, Industries, Schools, and Residential Complexes.",
-};
+export const metadata = buildPageMetadata({
+  title: "HVAC & Electrical for Hospitals, Malls & Plants",
+  description:
+    "Tailored HVAC, ICU cleanroom AHU, multiplex AC & LT/HT electrical systems for hospitals, malls, theatres, offices & factories in South India.",
+  path: "/industries/",
+  keywords: [
+    "Hospital Cleanroom HVAC Bangalore",
+    "Multiplex Theatre AC Contractor Bangalore",
+    "Shopping Mall HVAC Maintenance",
+    "Industrial Chiller Ventilation Karnataka",
+    "Commercial Office HVAC Electrical",
+  ],
+});
 
 export default function IndustriesPage() {
   return (
     <>
       <section className="page-hero">
         <div className="container">
+          <Breadcrumbs
+            items={[
+              { name: "Home", url: "https://shilax.in/" },
+              { name: "Industries", url: "https://shilax.in/industries/" },
+            ]}
+          />
           <span className="section-badge">🏭 Sectors We Serve</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>Tailored AC &amp; Electrical Engineering</h1>
-          <p className="body-lg muted" style={{ maxWidth: 600 }}>
-            From high-traffic retail malls and multiplex theatres to critical hospital infrastructure and industrial plants — SHILAX delivers precision solutions.
+          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>
+            HVAC &amp; Electrical Engineering by Sector
+          </h1>
+          <p className="body-lg muted" style={{ maxWidth: 620 }}>
+            From high-traffic retail malls and multiplex theatres to critical hospital cleanroom infrastructure and industrial plants — SHILAX delivers precision engineering across Bengaluru and South India.
           </p>
         </div>
         <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
@@ -29,7 +47,14 @@ export default function IndustriesPage() {
             <div className="container">
               <div className={`ind-layout ${i % 2 === 1 ? "reverse" : ""}`}>
                 <div className="ind-image-wrap">
-                  <Image src={getImagePath(ind.image)} alt={ind.title} fill style={{ objectFit: "cover", borderRadius: "var(--radius-xl)" }} />
+                  <Image
+                    src={getImagePath(ind.image)}
+                    alt={ind.alt}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 50vw"
+                    loading="lazy"
+                    style={{ objectFit: "cover", borderRadius: "var(--radius-xl)" }}
+                  />
                   <div className="ind-image-badge">{ind.icon} {ind.title}</div>
                 </div>
                 <div className="ind-content">
@@ -38,16 +63,16 @@ export default function IndustriesPage() {
                   <div className="divider-teal divider-left" />
                   <p className="body-lg muted" style={{ margin: "1.25rem 0" }}>{ind.description}</p>
                   <div className="ind-highlight">{ind.highlight}</div>
-                  <h4 className="heading-md" style={{ margin: "1.5rem 0 1rem" }}>Our Specialized Services</h4>
+                  <h3 className="heading-md" style={{ margin: "1.5rem 0 1rem" }}>Our Specialized Services</h3>
                   <ul className="ind-solutions">
                     {ind.solutions.map((sol) => (
                       <li key={sol}>
-                        <span className="sol-check">✓</span>
+                        <span className="sol-check" aria-hidden="true">✓</span>
                         <span>{sol}</span>
                       </li>
                     ))}
                   </ul>
-                  <Link href="/contact" className="btn btn-primary" style={{ marginTop: "2rem" }}>
+                  <Link href="/contact/" className="btn btn-primary" style={{ marginTop: "2rem" }}>
                     Get a Custom Proposal →
                   </Link>
                 </div>

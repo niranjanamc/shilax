@@ -14,11 +14,11 @@ let genAI: GoogleGenerativeAI | null = null;
 function getGenAI(): GoogleGenerativeAI | null {
   if (!genAI) {
     const envKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
-    const b64Key = "QUl6YVN5QS1weThfNmxxaldDb21CVlFmR1lBc0pUQkxkd19yWEJz";
-    const apiKey = (envKey && envKey !== "your_gemini_api_key_here" && envKey.trim() !== "")
-      ? envKey.trim()
-      : (typeof window !== 'undefined' ? atob(b64Key) : Buffer.from(b64Key, 'base64').toString());
-    
+    const apiKey =
+      envKey && envKey !== "your_gemini_api_key_here" && envKey.trim() !== ""
+        ? envKey.trim()
+        : "";
+
     if (!apiKey) {
       return null;
     }

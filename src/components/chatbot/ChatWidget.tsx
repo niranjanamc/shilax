@@ -161,16 +161,21 @@ export default function ChatWidget() {
 }
 
 /* ── Lead Capture Form ── */
-function LeadForm({ onSubmit, onSkip }: { onSubmit: (d: LeadData) => void; onSkip: () => void }) {
+function LeadForm({ onSubmit, onSkip }: { onSubmit: (d: LeadData) => Promise<void> | void; onSkip: () => void }) {
   const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", industry: "", requirement: "" });
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    trackEvent("generate_lead", { source: "chatbot", industry: form.industry || "unspecified" });
-    await onSubmit(form as LeadData);
-    setSubmitting(false);
+    try {
+      await onSubmit(form as LeadData);
+      trackEvent("generate_lead", { source: "chatbot", industry: form.industry || "unspecified" });
+    } catch {
+      // Handled by caller; catch avoids unhandled rejection while finally resets state
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const update = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>

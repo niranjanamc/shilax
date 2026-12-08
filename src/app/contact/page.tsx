@@ -15,11 +15,15 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-    const ok = await sendContactForm(form);
-    if (ok) {
-      trackEvent("generate_lead", { source: "contact_form", industry: form.industry || "unspecified" });
+    try {
+      const ok = await sendContactForm(form);
+      if (ok) {
+        trackEvent("generate_lead", { source: "contact_form", industry: form.industry || "unspecified" });
+      }
+      setStatus(ok ? "sent" : "error");
+    } catch {
+      setStatus("error");
     }
-    setStatus(ok ? "sent" : "error");
   };
 
   const whatsappUrl = "https://wa.me/919986582123";

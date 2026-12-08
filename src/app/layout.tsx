@@ -29,8 +29,10 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
-const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
-const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
+const rawGaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+const gaMeasurementId = rawGaId && /^G-[A-Z0-9]+$/.test(rawGaId) ? rawGaId : undefined;
+const rawGsc = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
+const gscVerification = rawGsc && /^[A-Za-z0-9_-]+$/.test(rawGsc) ? rawGsc : undefined;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shilax.in"),
@@ -129,11 +131,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {gaMeasurementId && (
           <>
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`}
               strategy="afterInteractive"
             />
             <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaMeasurementId}');`}
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ${JSON.stringify(gaMeasurementId)});`}
             </Script>
           </>
         )}

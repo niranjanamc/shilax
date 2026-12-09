@@ -1,7 +1,7 @@
 import { buildPageMetadata } from "@/utils/seo";
 import Link from "next/link";
 import { CORE_VALUES, SHILAX_INFO } from "@/data/services";
-import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import PageHero from "@/components/layout/PageHero";
 import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildPageMetadata({
@@ -49,24 +49,21 @@ export default function AboutPage() {
         description="About SHILAX Precision Engineering & HVAC Services in Bengaluru, India."
         url="https://shilax.in/about/"
       />
-      <section className="page-hero">
-        <div className="container">
-          <Breadcrumbs
-            items={[
-              { name: "Home", url: "https://shilax.in/" },
-              { name: "About", url: "https://shilax.in/about/" },
-            ]}
-          />
-          <span className="section-badge">🏢 About SHILAX</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>
+      <PageHero
+        breadcrumbs={[
+          { name: "Home", url: "https://shilax.in/" },
+          { name: "About", url: "https://shilax.in/about/" },
+        ]}
+        badge="🏢 About SHILAX"
+        title={
+          <>
             About SHILAX — Powered by <span className="gradient-text">Precision &amp; Trust</span>
-          </h1>
-          <p className="body-lg muted" style={{ maxWidth: 620 }}>
-            SHILAX is a GST-registered provider of Commercial Air Conditioning, Electrical, and Energy Management Services headquartered in Bengaluru, serving clients across South India.
-          </p>
-        </div>
-        <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
-      </section>
+          </>
+        }
+        subtitle="SHILAX is a GST-registered provider of Commercial Air Conditioning, Electrical, and Energy Management Services headquartered in Bengaluru, serving clients across South India."
+        image="/images/hero/hero-bg.webp"
+        imageAlt="SHILAX Precision Engineering HVAC and Electrical facility in Bengaluru"
+      />
 
       {/* Overview */}
       <section className="section">

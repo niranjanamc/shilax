@@ -1,6 +1,6 @@
 import { buildPageMetadata } from "@/utils/seo";
 import Link from "next/link";
-import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import PageHero from "@/components/layout/PageHero";
 import { ServiceJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildPageMetadata({
@@ -26,25 +26,18 @@ export default function ElectricalPanelsPage() {
         url="https://shilax.in/services/electrical-lt-ht-panels/"
         serviceType="Commercial Electrical Engineering & Panel Installation"
       />
-      <section className="page-hero">
-        <div className="container">
-          <Breadcrumbs
-            items={[
-              { name: "Home", url: "https://shilax.in/" },
-              { name: "Services", url: "https://shilax.in/services/" },
-              { name: "LT/HT Electrical Panels", url: "https://shilax.in/services/electrical-lt-ht-panels/" },
-            ]}
-          />
-          <span className="section-badge">⚡ Electrical &amp; Power Systems</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.25rem" }}>
-            LT/HT Electrical Panel Wiring &amp; Power Backup Systems
-          </h1>
-          <p className="body-lg muted" style={{ maxWidth: 660 }}>
-            Single-vendor HVAC and electrical execution engineered for commercial safety, balanced load distribution, and uninterrupted power across Bengaluru and South India.
-          </p>
-        </div>
-        <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
-      </section>
+      <PageHero
+        breadcrumbs={[
+          { name: "Home", url: "https://shilax.in/" },
+          { name: "Services", url: "https://shilax.in/services/" },
+          { name: "LT/HT Electrical Panels", url: "https://shilax.in/services/electrical-lt-ht-panels/" },
+        ]}
+        badge="⚡ Electrical & Power Systems"
+        title="LT/HT Electrical Panel Wiring & Power Backup Systems"
+        subtitle="Single-vendor HVAC and electrical execution engineered for commercial safety, balanced load distribution, and uninterrupted power across Bengaluru and South India."
+        image="/images/industries/manufacturing.webp"
+        imageAlt="Industrial LT/HT electrical panel installation and power backup engineering by SHILAX"
+      />
 
       <section className="section">
         <div className="container">

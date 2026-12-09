@@ -305,17 +305,17 @@ export default function HomePage() {
       <style>{`
         .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding-top: 5rem; }
         .hero-bg { position: absolute; inset: 0; }
-        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,15,30,0.92) 0%, rgba(10,15,30,0.75) 50%, rgba(10,15,30,0.85) 100%); }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,15,30,0.85) 0%, rgba(10,15,30,0.62) 50%, rgba(10,15,30,0.80) 100%); }
         .hero-particles { position: absolute; inset: 0; pointer-events: none; }
         .particle { position: absolute; bottom: -20px; width: 2px; height: 2px; background: var(--teal); border-radius: 50%; animation: particle-drift linear infinite; opacity: 0; }
-        .hero-content { position: relative; z-index: 2; max-width: 760px; padding: 3rem 0; }
+        .hero-content { position: relative; z-index: 2; max-width: 760px; padding: 3rem 0 4.5rem; }
         .hero-badge { margin-bottom: 1.5rem; }
         .hero-headline { margin: 0.5rem 0 1.5rem; }
-        .hero-sub { color: rgba(238,242,247,0.8); max-width: 620px; margin-bottom: 2.5rem; }
+        .hero-sub { color: rgba(238,242,247,0.85); max-width: 620px; margin-bottom: 2.5rem; }
         .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
         .hero-trust { display: flex; gap: 1rem; flex-wrap: wrap; }
-        .trust-badge { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.85rem; color: var(--muted); background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 100px; padding: 0.35rem 0.875rem; }
-        .hero-scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        .trust-badge { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.85rem; color: rgba(238,242,247,0.85); background: rgba(10,15,30,0.55); border: 1px solid rgba(255,255,255,0.16); border-radius: 100px; padding: 0.35rem 0.875rem; }
+        .hero-scroll-hint { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.35rem; z-index: 2; }
         .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--teal), transparent); animation: float 2s ease-in-out infinite; }
         .scroll-text { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); }
 

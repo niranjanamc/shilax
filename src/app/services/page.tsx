@@ -1,7 +1,7 @@
 import { buildPageMetadata } from "@/utils/seo";
 import Link from "next/link";
 import { SERVICES } from "@/data/services";
-import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import PageHero from "@/components/layout/PageHero";
 import { ServiceJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildPageMetadata({
@@ -37,24 +37,17 @@ export default function ServicesPage() {
         url="https://shilax.in/services/"
         serviceType="Commercial HVAC & Electrical Contracting"
       />
-      <section className="page-hero">
-        <div className="container">
-          <Breadcrumbs
-            items={[
-              { name: "Home", url: "https://shilax.in/" },
-              { name: "Services", url: "https://shilax.in/services/" },
-            ]}
-          />
-          <span className="section-badge">🔧 Our Capabilities</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>
-            Commercial Air Conditioning &amp; Electrical Services
-          </h1>
-          <p className="body-lg muted" style={{ maxWidth: 620 }}>
-            From equipment sales and precision engineering to 24/7 emergency breakdown support and structured AMC contracts — SHILAX delivers end-to-end reliability across Bengaluru and South India.
-          </p>
-        </div>
-        <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
-      </section>
+      <PageHero
+        breadcrumbs={[
+          { name: "Home", url: "https://shilax.in/" },
+          { name: "Services", url: "https://shilax.in/services/" },
+        ]}
+        badge="🔧 Our Capabilities"
+        title="Commercial Air Conditioning & Electrical Services"
+        subtitle="From equipment sales and precision engineering to 24/7 emergency breakdown support and structured AMC contracts — SHILAX delivers end-to-end reliability across Bengaluru and South India."
+        image="/images/hero/hero-bg.webp"
+        imageAlt="Commercial HVAC chiller plant, AHU, and electrical engineering services by SHILAX"
+      />
 
       <section className="section">
         <div className="container">

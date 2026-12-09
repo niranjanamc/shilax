@@ -66,11 +66,14 @@
   filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(1.2);
 }
 
-/* Force hero section text to always stay light because background image is dark */
-.hero h1, .hero p, .hero .section-badge {
+/* Force hero & inner page-hero text to always stay light because background image is dark */
+.hero h1, .hero p, .hero .section-badge,
+.page-hero h1, .page-hero p, .page-hero .section-badge,
+.page-hero .breadcrumb, .page-hero .breadcrumb span[aria-current="page"] {
   color: #EEF2F7 !important;
 }
-.hero .btn-outline {
+.hero .btn-outline,
+.page-hero .btn-outline {
   color: #EEF2F7 !important;
   border-color: rgba(255,255,255,0.3) !important;
 }
@@ -328,6 +331,28 @@ html.reveal-ready .reveal.visible {
 .reveal-delay-2 { transition-delay: 0.16s; }
 .reveal-delay-3 { transition-delay: 0.24s; }
 .reveal-delay-4 { transition-delay: 0.32s; }
+
+/* ─── PAGE HERO (Inner Pages) ────────────────────────── */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 9rem 0 4rem;
+  background: #0A0F1E;
+  border-bottom: 1px solid var(--border);
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+}
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(10,15,30,0.88) 0%, rgba(10,15,30,0.68) 55%, rgba(10,15,30,0.86) 100%);
+}
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+}
 
 /* ─── BREADCRUMBS & FAQ ──────────────────────────────── */
 .breadcrumb {

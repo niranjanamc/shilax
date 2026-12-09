@@ -1,6 +1,6 @@
 import { buildPageMetadata } from "@/utils/seo";
 import Link from "next/link";
-import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import PageHero from "@/components/layout/PageHero";
 import { WebPageJsonLd } from "@/components/seo/JsonLd";
 import { SHILAX_INFO } from "@/data/services";
 
@@ -20,24 +20,17 @@ export default function PrivacyPolicyPage() {
         description="Privacy Policy for SHILAX commercial HVAC and electrical services website."
         url="https://shilax.in/privacy-policy/"
       />
-      <section className="page-hero">
-        <div className="container">
-          <Breadcrumbs
-            items={[
-              { name: "Home", url: "https://shilax.in/" },
-              { name: "Privacy Policy", url: "https://shilax.in/privacy-policy/" },
-            ]}
-          />
-          <span className="section-badge">🔒 Legal &amp; Trust</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1rem" }}>
-            Privacy Policy
-          </h1>
-          <p className="body-lg muted" style={{ maxWidth: 640 }}>
-            Effective Date: December 9, 2026 — How SHILAX Precision Engineering &amp; HVAC Services handles inquiry and website interaction data.
-          </p>
-        </div>
-        <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
-      </section>
+      <PageHero
+        breadcrumbs={[
+          { name: "Home", url: "https://shilax.in/" },
+          { name: "Privacy Policy", url: "https://shilax.in/privacy-policy/" },
+        ]}
+        badge="🔒 Legal & Trust"
+        title="Privacy Policy"
+        subtitle="Effective Date: December 9, 2026 — How SHILAX Precision Engineering & HVAC Services handles inquiry and website interaction data."
+        image="/images/hero/hero-bg.webp"
+        imageAlt="SHILAX Precision Engineering Privacy Policy"
+      />
 
       <section className="section">
         <div className="container" style={{ maxWidth: 840, display: "flex", flexDirection: "column", gap: "2rem" }}>

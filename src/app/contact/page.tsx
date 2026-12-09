@@ -3,7 +3,7 @@ import { useState } from "react";
 import { sendContactForm } from "@/services/emailService";
 import { SHILAX_INFO } from "@/data/services";
 import { trackEvent } from "@/utils/analytics";
-import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import PageHero from "@/components/layout/PageHero";
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", industry: "", message: "" });
@@ -30,22 +30,17 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <Breadcrumbs
-            items={[
-              { name: "Home", url: "https://shilax.in/" },
-              { name: "Contact", url: "https://shilax.in/contact/" },
-            ]}
-          />
-          <span className="section-badge">📞 Contact SHILAX</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>Contact Us for HVAC &amp; Electrical Solutions</h1>
-          <p className="body-lg muted" style={{ maxWidth: 550 }}>
-            Tell us about your facility requirements — AC installation, electrical panels, power backup, or AMC breakdown service.
-          </p>
-        </div>
-        <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
-      </section>
+      <PageHero
+        breadcrumbs={[
+          { name: "Home", url: "https://shilax.in/" },
+          { name: "Contact", url: "https://shilax.in/contact/" },
+        ]}
+        badge="📞 Contact SHILAX"
+        title="Contact Us for HVAC & Electrical Solutions"
+        subtitle="Tell us about your facility requirements — AC installation, electrical panels, power backup, or 24/7 AMC breakdown service."
+        image="/images/hero/hero-bg.webp"
+        imageAlt="Contact SHILAX 24/7 commercial HVAC and electrical support desk in Bengaluru"
+      />
 
       <section className="section">
         <div className="container">

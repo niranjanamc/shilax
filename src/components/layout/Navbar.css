@@ -44,9 +44,12 @@
   transition: var(--transition);
 }
 
-/* Home page unscrolled is over a dark image, must be white */
-.navbar-home:not(.navbar-scrolled) .navbar-link {
-  color: rgba(255, 255, 255, 0.85);
+/* Unscrolled navbar sits over dark hero/page-hero images on all pages */
+.navbar:not(.navbar-scrolled) .navbar-link {
+  color: rgba(255, 255, 255, 0.88);
+}
+.navbar:not(.navbar-scrolled) .navbar-burger span {
+  background: #FFFFFF;
 }
 
 /* Scrolled navbar (any page) uses theme color */

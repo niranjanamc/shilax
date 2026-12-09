@@ -1,6 +1,6 @@
 import { buildPageMetadata } from "@/utils/seo";
 import Link from "next/link";
-import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import PageHero from "@/components/layout/PageHero";
 import { ServiceJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildPageMetadata({
@@ -53,25 +53,18 @@ export default function ChillerAhuHvacPage() {
         url="https://shilax.in/services/chiller-ahu-hvac/"
         serviceType="Commercial HVAC Installation & Chiller Maintenance"
       />
-      <section className="page-hero">
-        <div className="container">
-          <Breadcrumbs
-            items={[
-              { name: "Home", url: "https://shilax.in/" },
-              { name: "Services", url: "https://shilax.in/services/" },
-              { name: "Chillers, AHU & HVAC", url: "https://shilax.in/services/chiller-ahu-hvac/" },
-            ]}
-          />
-          <span className="section-badge">❄️ Centralized Climate Control</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.25rem" }}>
-            Chiller Plants, AHU &amp; Centralized HVAC Engineering
-          </h1>
-          <p className="body-lg muted" style={{ maxWidth: 660 }}>
-            Precision heat-load calculation, turnkey chiller &amp; AHU installation, VRV/VRF multi-zone cooling, and cleanroom ventilation across Bengaluru, Karnataka, and South India.
-          </p>
-        </div>
-        <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
-      </section>
+      <PageHero
+        breadcrumbs={[
+          { name: "Home", url: "https://shilax.in/" },
+          { name: "Services", url: "https://shilax.in/services/" },
+          { name: "Chillers, AHU & HVAC", url: "https://shilax.in/services/chiller-ahu-hvac/" },
+        ]}
+        badge="❄️ Centralized Climate Control"
+        title="Chiller Plants, AHU & Centralized HVAC Engineering"
+        subtitle="Precision heat-load calculation, turnkey chiller & AHU installation, VRV/VRF multi-zone cooling, and cleanroom ventilation across Bengaluru, Karnataka, and South India."
+        image="/images/hero/hero-bg.webp"
+        imageAlt="Water-cooled and air-cooled chiller plant and AHU ducting engineering by SHILAX"
+      />
 
       <section className="section">
         <div className="container">

@@ -1,6 +1,6 @@
 import { buildPageMetadata } from "@/utils/seo";
 import Link from "next/link";
-import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import PageHero from "@/components/layout/PageHero";
 import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildPageMetadata({
@@ -65,24 +65,17 @@ export default function ProjectsPage() {
         description="SHILAX client portfolio across hospitals, multiplexes, malls, and industrial plants in Bengaluru and South India."
         url="https://shilax.in/projects/"
       />
-      <section className="page-hero">
-        <div className="container">
-          <Breadcrumbs
-            items={[
-              { name: "Home", url: "https://shilax.in/" },
-              { name: "Projects", url: "https://shilax.in/projects/" },
-            ]}
-          />
-          <span className="section-badge">📁 Projects &amp; Clients</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>
-            Commercial HVAC &amp; Electrical Project Portfolio
-          </h1>
-          <p className="body-lg muted" style={{ maxWidth: 640 }}>
-            A proven execution record across turnkey AC installations, LT/HT panel engineering, and 24/7 AMC breakdown maintenance for Bengaluru&apos;s leading healthcare, cinema, and retail brands.
-          </p>
-        </div>
-        <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
-      </section>
+      <PageHero
+        breadcrumbs={[
+          { name: "Home", url: "https://shilax.in/" },
+          { name: "Projects", url: "https://shilax.in/projects/" },
+        ]}
+        badge="📁 Projects & Clients"
+        title="Commercial HVAC & Electrical Project Portfolio"
+        subtitle="A proven execution record across turnkey AC installations, LT/HT panel engineering, and 24/7 AMC breakdown maintenance for Bengaluru's leading healthcare, cinema, and retail brands."
+        image="/images/industries/commercial.webp"
+        imageAlt="SHILAX commercial HVAC and electrical project deployments across Bengaluru"
+      />
 
       <section className="section">
         <div className="container">

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getImagePath } from "@/utils/imagePath";
 import { INDUSTRIES } from "@/data/industries";
-import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import PageHero from "@/components/layout/PageHero";
 
 export const metadata = buildPageMetadata({
   title: "HVAC & Electrical for Hospitals, Malls & Plants",
@@ -22,24 +22,17 @@ export const metadata = buildPageMetadata({
 export default function IndustriesPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <Breadcrumbs
-            items={[
-              { name: "Home", url: "https://shilax.in/" },
-              { name: "Industries", url: "https://shilax.in/industries/" },
-            ]}
-          />
-          <span className="section-badge">🏭 Sectors We Serve</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.5rem" }}>
-            HVAC &amp; Electrical Engineering by Sector
-          </h1>
-          <p className="body-lg muted" style={{ maxWidth: 620 }}>
-            From high-traffic retail malls and multiplex theatres to critical hospital cleanroom infrastructure and industrial plants — SHILAX delivers precision engineering across Bengaluru and South India.
-          </p>
-        </div>
-        <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
-      </section>
+      <PageHero
+        breadcrumbs={[
+          { name: "Home", url: "https://shilax.in/" },
+          { name: "Industries", url: "https://shilax.in/industries/" },
+        ]}
+        badge="🏭 Sectors We Serve"
+        title="HVAC & Electrical Engineering by Sector"
+        subtitle="From high-traffic retail malls and multiplex theatres to critical hospital cleanroom infrastructure and industrial plants — SHILAX delivers precision engineering across Bengaluru and South India."
+        image="/images/industries/commercial.webp"
+        imageAlt="Commercial malls, hospitals, theatres, and industrial facilities served by SHILAX HVAC"
+      />
 
       <div>
         {INDUSTRIES.map((ind, i) => (

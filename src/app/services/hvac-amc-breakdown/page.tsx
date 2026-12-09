@@ -1,6 +1,6 @@
 import { buildPageMetadata } from "@/utils/seo";
 import Link from "next/link";
-import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import PageHero from "@/components/layout/PageHero";
 import FaqSection from "@/components/seo/FaqSection";
 import { ServiceJsonLd } from "@/components/seo/JsonLd";
 
@@ -27,25 +27,18 @@ export default function HvacAmcBreakdownPage() {
         url="https://shilax.in/services/hvac-amc-breakdown/"
         serviceType="HVAC Maintenance & Emergency Breakdown Repair"
       />
-      <section className="page-hero">
-        <div className="container">
-          <Breadcrumbs
-            items={[
-              { name: "Home", url: "https://shilax.in/" },
-              { name: "Services", url: "https://shilax.in/services/" },
-              { name: "HVAC AMC & 24/7 Support", url: "https://shilax.in/services/hvac-amc-breakdown/" },
-            ]}
-          />
-          <span className="section-badge">🛠️ Zero-Downtime Coverage</span>
-          <h1 className="display-lg" style={{ margin: "1rem 0 1.25rem" }}>
-            HVAC Annual Maintenance (AMC) &amp; 24/7 Breakdown Support
-          </h1>
-          <p className="body-lg muted" style={{ maxWidth: 660 }}>
-            Protect critical cooling and electrical uptime in hospitals, multiplexes, malls, IT parks, and industrial plants with scheduled preventive maintenance and round-the-clock breakdown dispatch.
-          </p>
-        </div>
-        <style>{`.page-hero { padding: 9rem 0 4rem; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-bottom: 1px solid var(--border); }`}</style>
-      </section>
+      <PageHero
+        breadcrumbs={[
+          { name: "Home", url: "https://shilax.in/" },
+          { name: "Services", url: "https://shilax.in/services/" },
+          { name: "HVAC AMC & 24/7 Support", url: "https://shilax.in/services/hvac-amc-breakdown/" },
+        ]}
+        badge="🛠️ Zero-Downtime Coverage"
+        title="HVAC Annual Maintenance (AMC) & 24/7 Breakdown Support"
+        subtitle="Protect critical cooling and electrical uptime in hospitals, multiplexes, malls, IT parks, and industrial plants with scheduled preventive maintenance and round-the-clock breakdown dispatch."
+        image="/images/industries/hotel.webp"
+        imageAlt="24/7 HVAC AMC preventive maintenance and hospital cleanroom cooling support by SHILAX"
+      />
 
       <section className="section">
         <div className="container">

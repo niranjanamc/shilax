@@ -220,6 +220,9 @@ export default function ContactPage() {
           .contact-layout { grid-template-columns: 1fr; }
           .form-row { grid-template-columns: 1fr; }
         }
+        @media (max-width: 600px) {
+          .contact-form-wrap { padding: 1.5rem 1.25rem; }
+        }
       `}</style>
     </>
   );

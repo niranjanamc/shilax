@@ -82,16 +82,7 @@ export default function ServicesPage() {
             })}
           </div>
 
-          <div
-            style={{
-              marginTop: "4rem",
-              textAlign: "center",
-              padding: "3rem",
-              background: "var(--surface)",
-              borderRadius: "var(--radius-lg)",
-              border: "1px solid var(--border)",
-            }}
-          >
+          <div className="services-cta-box">
             <h2 className="heading-xl" style={{ marginBottom: "1rem" }}>
               Need a Custom HVAC or Electrical Quote?
             </h2>
@@ -109,6 +100,21 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <style>{`
+        .service-detail-card { display: flex; gap: 2rem; background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; transition: var(--transition); align-items: flex-start; }
+        .service-detail-card:hover { border-color: rgba(0,194,203,0.3); box-shadow: var(--shadow-teal); }
+        .svc-icon-col { flex-shrink: 0; }
+        .svc-content { flex: 1; min-width: 0; }
+        .svc-details-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.625rem 1.25rem; }
+        .svc-detail-item { font-size: 0.9rem; color: var(--muted); display: flex; gap: 0.5rem; align-items: flex-start; }
+        .services-cta-box { margin-top: 4rem; text-align: center; padding: 3rem; background: var(--glass); border-radius: var(--radius-lg); border: 1px solid var(--border); }
+        @media (max-width: 768px) {
+          .service-detail-card { flex-direction: column; gap: 1.25rem; padding: 1.5rem; }
+          .svc-details-grid { grid-template-columns: 1fr; }
+          .services-cta-box { padding: 2rem 1.25rem; margin-top: 2.5rem; }
+        }
+      `}</style>
     </>
   );
 }

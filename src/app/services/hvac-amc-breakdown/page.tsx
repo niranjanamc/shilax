@@ -36,8 +36,8 @@ export default function HvacAmcBreakdownPage() {
         badge="🛠️ Zero-Downtime Coverage"
         title="HVAC Annual Maintenance (AMC) & 24/7 Breakdown Support"
         subtitle="Protect critical cooling and electrical uptime in hospitals, multiplexes, malls, IT parks, and industrial plants with scheduled preventive maintenance and round-the-clock breakdown dispatch."
-        image="/images/industries/hotel.webp"
-        imageAlt="24/7 HVAC AMC preventive maintenance and hospital cleanroom cooling support by SHILAX"
+        image="/images/hero/hero-bg.webp"
+        imageAlt="24/7 HVAC AMC preventive maintenance and commercial chiller plant support by SHILAX"
       />
 
       <section className="section">
